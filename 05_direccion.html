@@ -1,0 +1,159 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>5 · Dirección</title><style>
+:root{--g:#00704A;--gd:#1E3932;--gl:#D4E9E2;--cream:#F2F0EB;--gold:#CBA258;--ink:#1c1c1c;--mut:#5c6b66;--red:#c0392b;--amb:#d89b00;--ok:#1e8e5a}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.45}
+.wrap{max-width:1100px;margin:0 auto;padding:16px}
+header.hero{background:linear-gradient(135deg,var(--gd),var(--g));color:#fff;border-radius:18px;padding:26px 28px;margin-bottom:14px}
+header.hero h1{margin:0 0 6px;font-size:1.7rem}header.hero p{margin:0;opacity:.9}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;position:sticky;top:0;background:#fff;padding:8px 0;z-index:5}
+.tabs button{border:1px solid var(--g);background:#fff;color:var(--g);padding:8px 14px;border-radius:999px;font-weight:600;cursor:pointer;font-size:.9rem}
+.tabs button.on,.tabs button:hover{background:var(--g);color:#fff}
+section.sec{display:none;animation:f .3s}section.sec.on{display:block}
+@keyframes f{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+h2{color:var(--gd);margin:6px 0 4px;font-size:1.45rem}h3{color:var(--g);margin:18px 0 8px}
+.lead{color:var(--mut);margin:0 0 12px}
+.grid{display:grid;gap:12px}.g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.card{background:var(--cream);border-radius:14px;padding:14px 16px}
+.card.w{background:#fff;border:1px solid #dfe6e3}
+.big{background:var(--gd);color:#fff;border-radius:14px;padding:18px 20px;font-size:1.1rem}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:999px;margin-right:4px}
+.t-real{background:var(--gl);color:var(--gd)}.t-sim{background:#fbe9c4;color:#7a5a00}.t-sup{background:#fde0dc;color:#8a2a1f}
+.flip{perspective:900px;height:150px;cursor:pointer}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;justify-content:center;overflow:auto;font-size:.88rem}
+.flip .f{background:var(--g);color:#fff;font-size:1.05rem;font-weight:700;text-align:center;align-items:center}
+.flip .b{background:var(--cream);transform:rotateY(180deg);border:2px solid var(--g)}
+.foda{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.foda .q{border-radius:14px;padding:12px 14px}.foda h4{margin:0 0 6px}.foda ul{margin:0;padding-left:18px;font-size:.9rem}
+.q.f1{background:#dcefe7}.q.d1{background:#fde5e1}.q.o1{background:#e2ecf7}.q.a1{background:#fbeccb}
+@media(max-width:600px){.foda{grid-template-columns:1fr}}
+table{border-collapse:collapse;width:100%;font-size:.85rem}th{background:var(--gd);color:#fff;text-align:left;padding:8px}td{padding:7px 8px;border-bottom:1px solid #e3e8e6;vertical-align:top}
+tr:hover td{background:#f6faf8}.scroll{overflow-x:auto;border-radius:12px;border:1px solid #dfe6e3}
+.chip{border:1px solid var(--g);background:#fff;color:var(--g);border-radius:999px;padding:5px 12px;cursor:pointer;font-weight:600;font-size:.82rem;margin:0 4px 6px 0}
+.chip.on{background:var(--g);color:#fff}
+.smart{border-left:6px solid var(--g);background:var(--cream);padding:10px 14px;border-radius:0 12px 12px 0;margin-bottom:10px}
+.smart b{color:var(--gd)}
+.org{display:flex;flex-direction:column;align-items:center;gap:0}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;position:relative;padding-top:18px}
+.row:before{content:"";position:absolute;top:0;left:50%;height:18px;border-left:2px solid var(--g)}
+.org .row:first-child{padding-top:0}.org .row:first-child:before{display:none}
+.node{background:#fff;border:2px solid var(--g);border-radius:12px;padding:8px 12px;font-weight:700;color:var(--gd);cursor:pointer;text-align:center;font-size:.88rem;min-width:130px}
+.node small{display:block;font-weight:400;color:var(--mut)}
+.node.on,.node:hover{background:var(--g);color:#fff}.node.on small,.node:hover small{color:#e8f5ef}
+.node.staff{border-style:dashed}
+#orgInfo{margin-top:14px;min-height:90px}
+td.r{text-align:center;font-weight:700}
+td.A,td.AR{background:#cfe8dc;color:var(--gd)}td.R{background:#e6f1fb;color:#1d4e89}td.C{background:#fbf0d3;color:#7a5a00}td.I{color:#889}
+.col-hi{outline:2px solid var(--gold)}
+.kpi{display:grid;grid-template-columns:1.2fr .8fr 1.6fr;gap:12px;align-items:center;border:1px solid #dfe6e3;border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.kpi h4{margin:0;color:var(--gd)}.kpi small{color:var(--mut)}
+@media(max-width:820px){.kpi{grid-template-columns:1fr}.fn div{min-width:140px}h2{font-size:1.25rem}}
+.kpi input{width:100%;padding:8px;border:1px solid #b8c7c1;border-radius:8px;font-size:1rem}
+.sem{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:6px;vertical-align:middle;background:#aaa}
+.s-ok{background:var(--ok)}.s-am{background:var(--amb)}.s-rd{background:var(--red)}
+.bar{height:8px;background:#e3e8e6;border-radius:8px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--g);width:0;transition:width .3s}
+.fn{display:flex;gap:6px;align-items:stretch;flex-wrap:wrap}
+.fn div{flex:1;min-width:160px;background:var(--g);color:#fff;border-radius:12px;padding:10px 12px;font-size:.85rem;position:relative}
+.fn div b{display:block;font-size:1rem}.fn div:nth-child(2){background:#0a5c40}.fn div:nth-child(3){background:#1E3932}.fn div:nth-child(4){background:#7a5a00}
+.btn{background:var(--g);color:#fff;border:0;border-radius:10px;padding:9px 16px;font-weight:700;cursor:pointer}
+.btn.alt{background:#fff;color:var(--g);border:1px solid var(--g)}
+.off{opacity:.38;text-decoration:line-through}
+.qa{cursor:pointer}.qa .ans{display:none;margin-top:8px;font-size:.88rem;color:#2b3b36}.qa.on .ans{display:block}
+.qa b{color:var(--gd)}
+ul.chk{list-style:none;padding:0}ul.chk li{padding:6px 0;border-bottom:1px dashed #cfd9d5}ul.chk input{margin-right:8px;transform:scale(1.2)}
+.timer{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.clock{font-size:2.4rem;font-weight:800;color:var(--gd);font-variant-numeric:tabular-nums}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.seg div{flex:1;min-width:120px;border:1px solid #cfd9d5;border-radius:10px;padding:6px 8px;font-size:.78rem;background:#fff}
+.seg div.on{background:var(--g);color:#fff}.seg div.done{background:var(--gl)}
+.seg input{width:100%;border:0;border-bottom:1px dashed #889;background:transparent;font-size:.78rem;margin-top:3px;color:inherit}
+.seg div.on input::placeholder{color:#d7efe6}
+.note{font-size:.8rem;color:var(--mut)}
+.imgslot{border:2px dashed #b8c7c1;border-radius:14px;padding:22px;text-align:center;color:var(--mut);font-size:.85rem;background:#fafcfb}
+</style></head><body><div class="wrap"><div style="display:flex;gap:10px;align-items:center;margin-bottom:6px"><img src="img/logo.png" alt="Logo Starbucks" style="width:38px;height:38px;border-radius:50%"><b style="color:#1E3932">Starbucks Perú · Administración Global</b></div><section class="sec" id="direccion">
+<h2>Dirección</h2><p class="lead">Cómo se moviliza al equipo para ejecutar el cambio.</p>
+<div class="grid g2">
+<div class="card"><h3 style="margin-top:0">Liderazgo situacional</h3>Se ajusta al nivel de madurez de cada persona: <b>dirigir</b> a los nuevos (explicar el SOP y supervisar de cerca), <b>apoyar</b> a quienes ya dominan la tarea pero necesitan confianza, y <b>delegar</b> en baristas expertos (mentores). Es apropiado porque el equipo tiene experiencia desigual y mucha rotación.</div>
+<div class="card"><h3 style="margin-top:0">Comunicación interna</h3><ul><li><b>Briefing de 10 min</b> al inicio de turno: metas del día, picos esperados, roles.</li><li><b>Pizarra / canal de mensajería</b> con los indicadores de la semana.</li><li><b>Cierre de turno</b> de 5 min: qué falló y qué se corrige.</li><li>Pasar de comunicación reactiva a proactiva.</li></ul></div>
+<div class="card"><h3 style="margin-top:0">Motivación</h3><ul><li>Reconocimiento semanal visible (no monetario).</li><li>Ruta de crecimiento: barista → barista certificado → mentor → supervisor.</li><li>Reparto equitativo de la carga en el pico.</li></ul></div>
+<div class="card"><h3 style="margin-top:0">Capacitación</h3><ul><li>Capacitación cruzada por estación y certificación.</li><li>Mentoría entre pares.</li><li>Refuerzo según los errores que muestre el tablero.</li></ul></div></div>
+<h3>Decisiones y conflictos durante la implementación</h3>
+<div class="grid g2"><div class="card"><b>Conflictos (protocolo)</b><ol><li>Conversar en privado con el supervisor.</li><li>Si persiste, mediación del gerente en 48 h.</li><li>Acuerdo por escrito y seguimiento en el tablero de clima.</li></ol></div>
+<div class="card"><b>Toma de decisiones</b><ul><li>Operativas del turno: supervisor.</li><li>Cambios al SOP o al presupuesto: gerente con datos del tablero.</li><li>Escalamiento a otras tiendas: gerente + gerencia regional.</li></ul></div></div>
+<h3>Manejo del cambio</h3>
+<div class="fn"><div><b>1. Explicar</b>El porqué del cambio</div><div><b>2. Involucrar</b>Equipo co-crea los SOP</div><div><b>3. Capacitar</b>Certificación por estación</div><div><b>4. Reforzar</b>Reconocer avances</div></div>
+</section></div><script>
+(function(){
+function $(s,r){return (r||document).querySelector(s)}function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+/* tabs */
+$$('.tabs button').forEach(function(b){b.onclick=function(){$$('.tabs button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');$$('section.sec').forEach(function(s){s.classList.toggle('on',s.id===b.dataset.t)});window.scrollTo&&window.scrollTo(0,0)}});
+var f=$('.tabs button');if(f)f.click();else{var s0=$('section.sec');if(s0)s0.classList.add('on')}
+/* flip */
+$$('.flip').forEach(function(c){c.onclick=function(){c.classList.toggle('on')}});
+/* org */
+var ORG={ger:['Gerente de tienda','Línea: máxima autoridad en la tienda. Aprueba SOP, presupuesto y horarios; responde por los 4 objetivos. Preside la revisión semanal del tablero. Tramo de control: 4 (coordinador + 3 supervisores) más apoyo funcional de RR.HH.'],
+coo:['Coordinador de operaciones','Línea/staff: diseña y audita los procedimientos (SOP), administra el tablero de indicadores y consolida reclamos. Autoridad técnica sobre el estándar; no sobre horarios. Tramo: 0 directos (apoyo a 3 supervisores).'],
+sup:['Supervisores de turno (3)','Línea: conducen el briefing, asignan posiciones en hora pico y corrigen errores en el momento. Autoridad sobre su turno. Tramo de control: 6 a 8 baristas/cajeros por turno (supuesto).'],
+bar:['Baristas','Preparan bebidas según SOP, rotan estaciones certificadas y reportan errores o cuellos de botella. Participan en la mejora vía briefing.'],
+caj:['Cajeros / atención','Toman el pedido, verifican datos y comunican tiempos al cliente. Registran reclamos en el formato único.'],
+rrhh:['RR.HH. regional (apoyo)','Staff: asesora en capacitación, clima, rotación y reconocimiento. Sin autoridad de línea sobre la tienda (línea punteada). Coordinación: reunión mensual.']};
+$$('.node').forEach(function(n){n.onclick=function(){$$('.node').forEach(function(x){x.classList.remove('on')});n.classList.add('on');var d=ORG[n.dataset.k];$('#orgInfo').innerHTML='<h3 style="margin-top:0">'+d[0]+'</h3><p>'+d[1]+'</p>'}});
+/* raci hover */
+$$('#raci th[data-c]').forEach(function(th){th.style.cursor='pointer';th.onclick=function(){var i=th.cellIndex;var on=th.dataset.on!=='1';$$('#raci tr').forEach(function(r){var c=r.cells[i];if(c)c.classList.toggle('col-hi',on)});th.dataset.on=on?'1':'0'}});
+/* KPI simulator */
+var K=[
+{n:'Tiempo medio de espera en hora pico',u:'min',fo:'Σ(hora de entrega − hora de pedido) ÷ n.º de pedidos en hora pico',b:9,m:5,low:1,fr:'Diaria',fu:'Marcas de tiempo del POS / pantalla de barra',r:'Supervisor de turno',c:'Reasignar posiciones (apoyo a barra), revisar SOP de la estación saturada.'},
+{n:'Tasa de errores en pedidos',u:'%',fo:'Pedidos con error ÷ pedidos totales × 100',b:4,m:1.5,low:1,fr:'Semanal',fu:'Registro de remakes y reclamos',r:'Supervisor de turno',c:'Reentrenar en la estación con más errores; verificar rotulado de vasos.'},
+{n:'Cumplimiento de SOP entre turnos',u:'%',fo:'Ítems conformes ÷ ítems auditados × 100',b:65,m:90,low:0,fr:'Semanal',fu:'Checklist de auditoría cruzada',r:'Coordinador de operaciones',c:'Coaching 1 a 1 y reforzar capacitación del turno con menor puntaje.'},
+{n:'Rotación mensual del personal',u:'%',fo:'Salidas del mes ÷ plantilla promedio × 100',b:6,m:3,low:1,fr:'Mensual',fu:'Registros de RR.HH.',r:'Gerente de tienda',c:'Entrevistas de permanencia; ajustar horarios y carga por turno.'},
+{n:'Índice de clima laboral',u:'%',fo:'Respuestas favorables ÷ respuestas totales × 100 (encuesta breve)',b:62,m:80,low:0,fr:'Mensual',fu:'Encuesta pulso (5 preguntas)',r:'Gerente de tienda',c:'Reunión de escucha con el equipo y plan de acción en 15 días.'},
+{n:'Satisfacción del cliente (CSAT)',u:'/5',fo:'Suma de calificaciones ÷ n.º de encuestas (QR en ticket)',b:4.0,m:4.5,low:0,fr:'Semanal',fu:'Encuesta QR / app',r:'Gerente de tienda',c:'Analizar comentarios negativos y corregir la causa en el briefing.'},
+{n:'Reclamos resueltos en 48 h',u:'%',fo:'Reclamos cerrados ≤48 h ÷ reclamos totales × 100',b:50,m:90,low:0,fr:'Semanal',fu:'Libro/registro de reclamaciones',r:'Coordinador de operaciones',c:'Escalar al gerente los casos con más de 24 h; revisar el flujo de atención.'}];
+var kb=$('#kpis');
+if(kb){K.forEach(function(k,i){var d=document.createElement('div');d.className='kpi';
+d.innerHTML='<div><h4>'+(i+1)+'. '+k.n+'</h4><small>Base (supuesto): '+k.b+k.u+' · Meta: '+(k.low?'≤ ':'≥ ')+k.m+k.u+' · '+k.fr+'</small><br><small><b>Fórmula:</b> '+k.fo+'</small><br><small><b>Fuente:</b> '+k.fu+' · <b>Resp.:</b> '+k.r+'</small></div><div><label class="note">Valor actual</label><input type="number" step="0.1" value="'+k.b+'"><div class="bar"><i></i></div></div><div class="out"></div>';
+kb.appendChild(d);var inp=d.querySelector('input');
+function up(){var v=parseFloat(inp.value);if(isNaN(v))return;var p=(v-k.b)/(k.m-k.b);p=Math.max(0,Math.min(1,p));var cls=p>=1?'s-ok':p>=.5?'s-am':'s-rd';var lbl=p>=1?'Meta cumplida':p>=.5?'En camino (≥50% del avance)':'ALERTA: desviación';
+d.querySelector('.bar i').style.width=(p*100)+'%';d.querySelector('.out').innerHTML='<span class="sem '+cls+'"></span><b>'+lbl+'</b>'+(p<1?'<br><small><b>Acción correctiva:</b> '+k.c+'</small>':'<br><small>Mantener y documentar la práctica.</small>')}
+inp.oninput=up;up()})}
+/* plan */
+var P=[
+['A1','O2','Organización','Mapear y estandarizar 5 procesos críticos (SOP visuales)','Coordinador de operaciones','Tiempo del coordinador, impresión de guías',  'Sem. 1-6','Cumplimiento de SOP',2000,1,'Mismo estándar en los 3 turnos'],
+['A2','O1','Organización','Rediseñar posiciones en hora pico (barra, caja, bebidas frías, entrega)','Supervisores de turno','Reordenar layout, ajuste de horarios',  'Sem. 3-6','Tiempo de espera',1000,1,'Menos cuellos de botella'],
+['A3','O2','Dirección','Capacitación cruzada y certificación por estación','Gerente + RR.HH. regional','Horas de capacitación, instructor interno','Mes 2-4','Errores en pedidos',6000,1,'Equipos polivalentes'],
+['A4','O3','Dirección','Briefing de 10 min por turno y canal de comunicación interna','Supervisores de turno','10 min por turno, pizarra/grupo de mensajería','Sem. 2 en adelante','Clima laboral',500,1,'Comunicación proactiva, no reactiva'],
+['A5','O3','Dirección','Reconocimiento y ruta de crecimiento del barista (mentoría)','Gerente + RR.HH. regional','Incentivos no monetarios, mentoría','Mes 3-6','Rotación mensual',4000,0,'Menor rotación'],
+['A6','O4','Control','Tablero semanal de 7 indicadores y reunión de revisión','Coordinador de operaciones','Hoja de cálculo, 30 min semanales','Sem. 2 en adelante','Cumplimiento del tablero (reuniones realizadas)',800,1,'Decisiones con datos'],
+['A7','O4','Control','Protocolo de reclamos con cierre en 48 h y análisis de causas','Coordinador de operaciones','Formato único, encuesta QR','Sem. 4 en adelante','Reclamos resueltos en 48 h',300,1,'Cliente escuchado, causas corregidas'],
+['A8','O2','Control','Auditoría cruzada de turnos con checklist','Coordinador de operaciones','Checklist, 1 auditoría semanal','Mes 2 en adelante','Cumplimiento de SOP',200,1,'Detección temprana de desvíos'],
+['A9','O4','Planeación','Guía de escalamiento: documentar lecciones para otras tiendas','Gerente + gerencia regional','Informe de resultados y plantillas','Mes 5-6','Tiendas con SOP replicable',1500,0,'Base para crecer fuera de Lima']];
+var pb=$('#planBody');
+if(pb){var cur='Todas',cut=false;
+function draw(){pb.innerHTML='';var tot=0,keep=0;P.forEach(function(a){tot+=a[8];if(a[9])keep+=a[8];if(cur!=='Todas'&&a[2]!==cur)return;var tr=document.createElement('tr');if(cut&&!a[9])tr.className='off';
+tr.innerHTML='<td><b>'+a[0]+'</b></td><td>'+a[1]+'</td><td>'+a[2]+'</td><td>'+a[3]+'</td><td>'+a[4]+'</td><td>'+a[5]+'</td><td>S/ '+a[8].toLocaleString('es-PE')+'</td><td>'+a[6]+'</td><td>'+a[7]+'</td><td>'+a[10]+'</td>';pb.appendChild(tr)});
+$('#planTot').innerHTML=cut?'Presupuesto recortado 30%: se conservan A1, A2, A3, A4, A6, A7 y A8 = <b>S/ '+keep.toLocaleString('es-PE')+'</b> (de S/ '+tot.toLocaleString('es-PE')+'). Se posponen A5 y A9 (tachadas).':'Presupuesto total (supuesto): <b>S/ '+tot.toLocaleString('es-PE')+'</b>'}
+$$('#planChips .chip').forEach(function(c){c.onclick=function(){$$('#planChips .chip').forEach(function(x){x.classList.remove('on')});c.classList.add('on');cur=c.dataset.f;draw()}});
+$('#cutBtn').onclick=function(){cut=!cut;this.textContent=cut?'Restaurar presupuesto':'Simular recorte de presupuesto (-30%)';draw()};draw()}
+/* what-if objective */
+var W={O1:['Organización: A2 redefine posiciones y flujo en hora pico.','Dirección: A4 briefing que asigna roles antes del pico.','Control: indicadores 1 (espera) y 2 (errores).'],
+O2:['Organización: A1 SOP únicos; coordinador como dueño del estándar.','Dirección: A3 capacitación cruzada y certificación.','Control: indicador 3 (SOP) y A8 auditoría cruzada.'],
+O3:['Organización: ruta de crecimiento y roles de mentor.','Dirección: A4 comunicación y A5 reconocimiento; estilo situacional.','Control: indicadores 4 (rotación) y 5 (clima).'],
+O4:['Organización: el coordinador pasa a analizar datos y reclamos.','Dirección: cultura de decidir con datos en el briefing.','Control: A6 tablero, indicadores 6 (CSAT) y 7 (reclamos 48 h).']};
+var ws=$('#whatif');if(ws){function wr(){$('#whatOut').innerHTML='<ul>'+W[ws.value].map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'}ws.onchange=wr;wr()}
+/* QA */
+$$('.qa').forEach(function(q){q.onclick=function(){q.classList.toggle('on')}});
+/* checklist */
+var store={};try{store=JSON.parse(localStorage.getItem('sbx_chk')||'{}')}catch(e){}
+$$('ul.chk input').forEach(function(c,i){c.checked=!!store[i];c.onchange=function(){store[i]=c.checked;try{localStorage.setItem('sbx_chk',JSON.stringify(store))}catch(e){}}});
+/* timer */
+var SEG=[['Portada, empresa y reto',90],['Diagnóstico',90],['Planeación',90],['Organización',90],['Dirección',90],['Control',90],['Plan integral y riesgos',90],['Conclusiones',90]];
+var sg=$('#seg');
+if(sg){var t=0,run=null,total=720;SEG.forEach(function(s,i){var d=document.createElement('div');d.innerHTML='<b>'+(i+1)+'. '+s[0]+'</b><br>1:30<input placeholder="Integrante...">';sg.appendChild(d)});
+function fmt(x){var m=Math.floor(x/60),s=x%60;return (m<10?'0':'')+m+':'+(s<10?'0':'')+s}
+function upd(){$('#clock').textContent=fmt(Math.max(0,total-t));$('#clock').style.color=t>total?'#c0392b':'';var idx=Math.min(7,Math.floor(t/90));$$('#seg>div').forEach(function(d,i){d.className=i===idx&&t<total?'on':i<idx?'done':''})}
+$('#tStart').onclick=function(){if(run)return;run=setInterval(function(){t++;upd()},1000)};
+$('#tPause').onclick=function(){clearInterval(run);run=null};
+$('#tReset').onclick=function(){clearInterval(run);run=null;t=0;upd()};upd()}
+})();
+</script></body></html>

@@ -1,0 +1,302 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Starbucks Perú</title><style>
+:root{--g:#00704A;--gd:#1E3932;--gl:#D4E9E2;--cream:#F2F0EB;--gold:#CBA258;--ink:#1c1c1c;--mut:#5c6b66;--red:#c0392b;--amb:#d89b00;--ok:#1e8e5a}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.45}
+.wrap{max-width:1100px;margin:0 auto;padding:16px}
+header.hero{background:linear-gradient(135deg,var(--gd),var(--g));color:#fff;border-radius:18px;padding:26px 28px;margin-bottom:14px}
+header.hero h1{margin:0 0 6px;font-size:1.7rem}header.hero p{margin:0;opacity:.9}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;position:sticky;top:0;background:#fff;padding:8px 0;z-index:5}
+.tabs button{border:1px solid var(--g);background:#fff;color:var(--g);padding:8px 14px;border-radius:999px;font-weight:600;cursor:pointer;font-size:.9rem}
+.tabs button.on,.tabs button:hover{background:var(--g);color:#fff}
+section.sec{display:none;animation:f .3s}section.sec.on{display:block}
+@keyframes f{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+h2{color:var(--gd);margin:6px 0 4px;font-size:1.45rem}h3{color:var(--g);margin:18px 0 8px}
+.lead{color:var(--mut);margin:0 0 12px}
+.grid{display:grid;gap:12px}.g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.card{background:var(--cream);border-radius:14px;padding:14px 16px}
+.card.w{background:#fff;border:1px solid #dfe6e3}
+.big{background:var(--gd);color:#fff;border-radius:14px;padding:18px 20px;font-size:1.1rem}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:999px;margin-right:4px}
+.t-real{background:var(--gl);color:var(--gd)}.t-sim{background:#fbe9c4;color:#7a5a00}.t-sup{background:#fde0dc;color:#8a2a1f}
+.flip{perspective:900px;height:150px;cursor:pointer}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;justify-content:center;overflow:auto;font-size:.88rem}
+.flip .f{background:var(--g);color:#fff;font-size:1.05rem;font-weight:700;text-align:center;align-items:center}
+.flip .b{background:var(--cream);transform:rotateY(180deg);border:2px solid var(--g)}
+.foda{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.foda .q{border-radius:14px;padding:12px 14px}.foda h4{margin:0 0 6px}.foda ul{margin:0;padding-left:18px;font-size:.9rem}
+.q.f1{background:#dcefe7}.q.d1{background:#fde5e1}.q.o1{background:#e2ecf7}.q.a1{background:#fbeccb}
+@media(max-width:600px){.foda{grid-template-columns:1fr}}
+table{border-collapse:collapse;width:100%;font-size:.85rem}th{background:var(--gd);color:#fff;text-align:left;padding:8px}td{padding:7px 8px;border-bottom:1px solid #e3e8e6;vertical-align:top}
+tr:hover td{background:#f6faf8}.scroll{overflow-x:auto;border-radius:12px;border:1px solid #dfe6e3}
+.chip{border:1px solid var(--g);background:#fff;color:var(--g);border-radius:999px;padding:5px 12px;cursor:pointer;font-weight:600;font-size:.82rem;margin:0 4px 6px 0}
+.chip.on{background:var(--g);color:#fff}
+.smart{border-left:6px solid var(--g);background:var(--cream);padding:10px 14px;border-radius:0 12px 12px 0;margin-bottom:10px}
+.smart b{color:var(--gd)}
+.org{display:flex;flex-direction:column;align-items:center;gap:0}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;position:relative;padding-top:18px}
+.row:before{content:"";position:absolute;top:0;left:50%;height:18px;border-left:2px solid var(--g)}
+.org .row:first-child{padding-top:0}.org .row:first-child:before{display:none}
+.node{background:#fff;border:2px solid var(--g);border-radius:12px;padding:8px 12px;font-weight:700;color:var(--gd);cursor:pointer;text-align:center;font-size:.88rem;min-width:130px}
+.node small{display:block;font-weight:400;color:var(--mut)}
+.node.on,.node:hover{background:var(--g);color:#fff}.node.on small,.node:hover small{color:#e8f5ef}
+.node.staff{border-style:dashed}
+#orgInfo{margin-top:14px;min-height:90px}
+td.r{text-align:center;font-weight:700}
+td.A,td.AR{background:#cfe8dc;color:var(--gd)}td.R{background:#e6f1fb;color:#1d4e89}td.C{background:#fbf0d3;color:#7a5a00}td.I{color:#889}
+.col-hi{outline:2px solid var(--gold)}
+.kpi{display:grid;grid-template-columns:1.2fr .8fr 1.6fr;gap:12px;align-items:center;border:1px solid #dfe6e3;border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.kpi h4{margin:0;color:var(--gd)}.kpi small{color:var(--mut)}
+@media(max-width:820px){.kpi{grid-template-columns:1fr}.fn div{min-width:140px}h2{font-size:1.25rem}}
+.kpi input{width:100%;padding:8px;border:1px solid #b8c7c1;border-radius:8px;font-size:1rem}
+.sem{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:6px;vertical-align:middle;background:#aaa}
+.s-ok{background:var(--ok)}.s-am{background:var(--amb)}.s-rd{background:var(--red)}
+.bar{height:8px;background:#e3e8e6;border-radius:8px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--g);width:0;transition:width .3s}
+.fn{display:flex;gap:6px;align-items:stretch;flex-wrap:wrap}
+.fn div{flex:1;min-width:160px;background:var(--g);color:#fff;border-radius:12px;padding:10px 12px;font-size:.85rem;position:relative}
+.fn div b{display:block;font-size:1rem}.fn div:nth-child(2){background:#0a5c40}.fn div:nth-child(3){background:#1E3932}.fn div:nth-child(4){background:#7a5a00}
+.btn{background:var(--g);color:#fff;border:0;border-radius:10px;padding:9px 16px;font-weight:700;cursor:pointer}
+.btn.alt{background:#fff;color:var(--g);border:1px solid var(--g)}
+.off{opacity:.38;text-decoration:line-through}
+.qa{cursor:pointer}.qa .ans{display:none;margin-top:8px;font-size:.88rem;color:#2b3b36}.qa.on .ans{display:block}
+.qa b{color:var(--gd)}
+ul.chk{list-style:none;padding:0}ul.chk li{padding:6px 0;border-bottom:1px dashed #cfd9d5}ul.chk input{margin-right:8px;transform:scale(1.2)}
+.timer{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.clock{font-size:2.4rem;font-weight:800;color:var(--gd);font-variant-numeric:tabular-nums}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.seg div{flex:1;min-width:120px;border:1px solid #cfd9d5;border-radius:10px;padding:6px 8px;font-size:.78rem;background:#fff}
+.seg div.on{background:var(--g);color:#fff}.seg div.done{background:var(--gl)}
+.seg input{width:100%;border:0;border-bottom:1px dashed #889;background:transparent;font-size:.78rem;margin-top:3px;color:inherit}
+.seg div.on input::placeholder{color:#d7efe6}
+.note{font-size:.8rem;color:var(--mut)}
+.imgslot{border:2px dashed #b8c7c1;border-radius:14px;padding:22px;text-align:center;color:var(--mut);font-size:.85rem;background:#fafcfb}
+</style></head><body><div class="wrap"><header class="hero" style="display:flex;gap:18px;align-items:center"><img src="img/logo.png" alt="Logo Starbucks" style="width:72px;height:72px;border-radius:50%;border:3px solid #fff"><div><h1>Starbucks Perú: crecer sin perder la experiencia del cliente</h1><p>Administración Global · Examen final · Planeación, Organización, Dirección y Control</p></div></header><nav class="tabs"><button data-t="resumen">1 · Empresa y reto</button><button data-t="diagnostico">2 · Diagnóstico</button><button data-t="planeacion">3 · Planeación</button><button data-t="organizacion">4 · Organización</button><button data-t="direccion">5 · Dirección</button><button data-t="control">6 · Control</button><button data-t="plan">7 · Plan integral</button><button data-t="cierre">8 · Cierre y defensa</button><button data-t="reloj">⏱ Cronómetro</button></nav><section class="sec" id="resumen">
+<h2>Empresa y reto central</h2><p class="lead">Starbucks Perú: crecer sin perder la experiencia del cliente</p>
+<div class="big">¿Cómo puede Starbucks Perú crecer y mejorar su desempeño <b>sin deteriorar la experiencia del cliente ni el compromiso de sus colaboradores</b>?</div>
+<p><span class="tag t-real">Dato real (citar APA 7)</span><span class="tag t-sim">Escenario simulado</span><span class="tag t-sup">Supuesto del grupo</span></p>
+<h3>La empresa (completar con fuentes oficiales)</h3>
+<div class="grid g3">
+<div class="card"><span class="tag t-real">Real</span><b>Modelo de negocio</b><br>Cafetería de experiencia ("tercer lugar"). Starbucks Perú es operada por el licenciatario <b>Delosi</b>. Llegó al país en 2003; en enero de 2024 la tienda de Juliaca fue la n.º 116. Presencia fuera de Lima: Piura, Trujillo, Chiclayo, Cajamarca, Chimbote, Ica, Huancayo, Arequipa, Cusco y Juliaca (Starbucks Stories, 2024; verificar al citar).</div>
+<div class="card"><span class="tag t-real">Real</span><b>Clientes y propuesta de valor</b><br>[Completar: segmento, calidad del café, personalización, ambiente, programa de lealtad. Citar.]</div>
+<div class="card"><span class="tag t-real">Real</span><b>Competidores</b><br>[Completar: cafeterías locales y otras cadenas presentes en el Perú. Citar.]</div></div>
+<h3>Señales en la tienda piloto <span class="tag t-sim">Simulado</span></h3>
+<div class="grid g3">
+<div class="card w">⏱️ Esperas largas y errores en horas pico</div><div class="card w">🔁 Diferencias de procedimiento entre turnos</div><div class="card w">⚖️ Carga desigual y rotación de personal</div>
+<div class="card w">📣 Comunicación interna reactiva</div><div class="card w">📊 Poco uso de ventas y reclamos para decidir</div><div class="card w">☕ Competencia local con identidad y cercanía</div></div>
+<h3>Las 4 funciones como un solo sistema</h3>
+<div class="fn"><div><b>PLANEACIÓN</b>Define problema, objetivos y estrategia</div><div><b>ORGANIZACIÓN</b>Asigna funciones, autoridad y coordinación</div><div><b>DIRECCIÓN</b>Moviliza con liderazgo y comunicación</div><div><b>CONTROL</b>Mide y corrige desviaciones</div></div>
+<h3>Figura de apoyo</h3><figure style="margin:0"><img src="https://about.starbucks.com/uploads/sites/21/2024/01/IMG_8701-1024x683.jpeg" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='img/tienda.png'" alt="Tienda Starbucks en Perú" style="width:100%;max-height:360px;object-fit:cover;border-radius:14px"><figcaption class="note"><b>Figura 1.</b> Tienda Starbucks en Perú. <i>Fuente: Starbucks Stories (2024, 18 de enero)</i>. Muestra el formato de tienda con el que la marca crece fuera de Lima.</figcaption></figure>
+</section><section class="sec" id="diagnostico">
+<h2>Diagnóstico priorizado</h2><p class="lead">Toca cada tarjeta PESTEL para ver el impacto. Todo lo marcado "Real" necesita cita APA 7.</p>
+<h3>PESTEL resumido</h3>
+<div class="grid g3">
+<div class="flip"><div class="in"><div class="f">Político</div><div class="b"><span class="tag t-real">Real, citar</span>Estabilidad y políticas para el comercio y el consumo. Impacto: confianza del consumidor y planes de expansión.</div></div></div>
+<div class="flip"><div class="in"><div class="f">Económico</div><div class="b"><span class="tag t-real">Real, citar</span>Inflación y poder adquisitivo. Impacto: clientes más sensibles al precio; presión de costos en regiones.</div></div></div>
+<div class="flip"><div class="in"><div class="f">Social</div><div class="b"><span class="tag t-real">Real, citar</span>Consumo de café y valoración de lo local. Impacto: competencia de cafeterías con identidad y cercanía.</div></div></div>
+<div class="flip"><div class="in"><div class="f">Tecnológico</div><div class="b"><span class="tag t-real">Real, citar</span>Pedidos y pagos digitales, datos de ventas. Impacto: oportunidad para medir tiempos y reclamos.</div></div></div>
+<div class="flip"><div class="in"><div class="f">Ecológico</div><div class="b"><span class="tag t-real">Real, citar</span>Sostenibilidad y regulación de plásticos de un solo uso (verificar norma vigente). Impacto: expectativa del cliente y costos de insumos.</div></div></div>
+<div class="flip"><div class="in"><div class="f">Legal</div><div class="b"><span class="tag t-real">Real, citar</span>Normas laborales (jornada, turnos) y protección al consumidor (reclamos). Impacto: diseño de horarios y protocolo de reclamos.</div></div></div></div>
+<h3>Matriz FODA</h3>
+<div class="foda">
+<div class="q f1"><h4>Fortalezas</h4><ul><li><span class="tag t-real">Real</span>Marca global reconocida y experiencia estandarizada</li><li><span class="tag t-real">Real</span>Programa de lealtad y canales digitales</li></ul></div>
+<div class="q d1"><h4>Debilidades</h4><ul><li><span class="tag t-sim">Sim.</span>Esperas y errores en hora pico</li><li><span class="tag t-sim">Sim.</span>Procedimientos distintos entre turnos</li><li><span class="tag t-sim">Sim.</span>Rotación y carga desigual</li><li><span class="tag t-sim">Sim.</span>Datos poco usados</li></ul></div>
+<div class="q o1"><h4>Oportunidades</h4><ul><li><span class="tag t-real">Real</span>Expansión fuera de Lima</li><li><span class="tag t-real">Real</span>Café de origen peruano y sostenibilidad</li><li>Pedidos digitales y datos para decidir</li></ul></div>
+<div class="q a1"><h4>Amenazas</h4><ul><li><span class="tag t-sim">Sim.</span>Cafeterías locales con identidad y cercanía</li><li>Sensibilidad al precio</li><li>Crecer más rápido que la capacidad de control</li></ul></div></div>
+<h3>Conclusión diagnóstica</h3>
+<div class="big"><b>Problema central:</b> en la tienda piloto, la experiencia en horas pico se deteriora (esperas y errores) porque los procesos no están estandarizados entre turnos, la carga es desigual, hay rotación y no se usan los datos para corregir.</div>
+<div class="grid g2" style="margin-top:12px"><div class="card"><b>Causas</b><ul><li>Sin SOP común entre turnos</li><li>Posiciones mal distribuidas en el pico</li><li>Comunicación reactiva, rotación alta</li><li>Ventas y reclamos sin análisis</li></ul></div>
+<div class="card"><b>Consecuencias</b><ul><li>Clientes insatisfechos y sensibles al precio</li><li>Equipos desgastados</li><li>Riesgo de replicar el problema al expandirse</li></ul></div></div>
+</section><section class="sec" id="planeacion">
+<h2>Planeación</h2><p class="lead">Objetivo general y 4 objetivos SMART. Las cifras base son <span class="tag t-sup">supuestos del grupo</span>.</p>
+<div class="big"><b>Objetivo general:</b> en 6 meses, mejorar la experiencia en horas pico de la tienda piloto reduciendo esperas y errores, y sostener el compromiso del equipo, de modo que el modelo pueda escalarse a otras tiendas.</div>
+<h3>Objetivos específicos SMART</h3>
+<div class="smart"><b>O1 · Velocidad.</b> Reducir el tiempo medio de espera en hora pico de 9 a ≤5 min en 4 meses. <small>Indicador: tiempo de espera.</small></div>
+<div class="smart"><b>O2 · Estándar.</b> Estandarizar 5 procesos críticos y alcanzar ≥90% de cumplimiento de SOP en los 3 turnos en 3 meses. <small>Indicador: cumplimiento de SOP.</small></div>
+<div class="smart"><b>O3 · Personas.</b> Bajar la rotación mensual de 6% a ≤3% y subir el clima laboral de 62% a ≥80% en 6 meses. <small>Indicadores: rotación y clima.</small></div>
+<div class="smart"><b>O4 · Datos y cliente.</b> Operar un tablero semanal de 7 indicadores y cerrar ≥90% de reclamos en 48 h en 2 meses. <small>Indicadores: reclamos 48 h y CSAT.</small></div>
+<h3>Estrategia, táctica y operación</h3>
+<div class="grid g3">
+<div class="card"><b>Estrategia</b><br>Consolidar la experiencia en la tienda piloto antes de crecer: estandarizar, ordenar el pico, cuidar al equipo y medir.</div>
+<div class="card"><b>Tácticas</b><br>SOP únicos · rediseño de posiciones · capacitación cruzada · tablero y reclamos.</div>
+<div class="card"><b>Actividades operativas</b><br>Briefing de 10 min · auditoría semanal · reunión de datos de 30 min · encuesta QR.</div></div>
+<h3>Prioridades y riesgos</h3>
+<div class="grid g2"><div class="card"><b>Prioridad</b><br>Primero O2 y O1 (atacan la causa raíz y el síntoma). O3 y O4 sostienen el cambio.</div>
+<div class="card"><b>Riesgos</b><ul><li>Resistencia al cambio → involucrar al equipo en los SOP</li><li>Sobrecarga en el pico → implementar fuera de horas punta</li><li>Recorte de presupuesto → ver simulador en "Plan integral"</li></ul></div></div>
+</section><section class="sec" id="organizacion">
+<h2>Organización</h2><p class="lead">Toca cada puesto del organigrama funcional de la tienda piloto. Línea punteada = apoyo (staff).</p>
+<div class="scroll" style="padding:16px"><div class="org">
+<div class="row"><div class="node" data-k="ger">Gerente de tienda<small>Autoridad de línea</small></div></div>
+<div class="row"><div class="node" data-k="coo">Coordinador de operaciones<small>Estándar y datos</small></div><div class="node" data-k="sup">Supervisores de turno (3)<small>Mañana · Tarde · Noche</small></div><div class="node staff" data-k="rrhh">RR.HH. regional<small>Apoyo (staff)</small></div></div>
+<div class="row"><div class="node" data-k="bar">Baristas<small>6-8 por turno</small></div><div class="node" data-k="caj">Cajeros / atención<small>por turno</small></div></div></div></div>
+<div class="card" id="orgInfo"><i>Selecciona un puesto para ver funciones, autoridad y tramo de control.</i></div>
+<h3>Coordinación</h3>
+<div class="grid g3"><div class="card"><b>Diaria</b><br>Briefing de 10 min por turno</div><div class="card"><b>Semanal</b><br>Reunión del tablero (30 min)</div><div class="card"><b>Mensual</b><br>Revisión de clima y rotación con RR.HH.</div></div>
+<h3>Matriz RACI <span class="note">(R: ejecuta · A: responde · C: consultado · I: informado; toca un cargo para resaltar su columna)</span></h3>
+<div class="scroll"><table id="raci"><thead><tr><th>Acción</th><th data-c>Gerente</th><th data-c>Coord. operaciones</th><th data-c>Supervisores</th><th data-c>Baristas/cajeros</th><th data-c>RR.HH. regional</th></tr></thead><tbody>
+<tr><td>A1 SOP de 5 procesos</td><td class="r A">A</td><td class="r R">R</td><td class="r C">C</td><td class="r C">C</td><td class="r I">I</td></tr>
+<tr><td>A2 Posiciones en hora pico</td><td class="r A">A</td><td class="r C">C</td><td class="r R">R</td><td class="r C">C</td><td class="r I">I</td></tr>
+<tr><td>A3 Capacitación cruzada</td><td class="r A">A</td><td class="r C">C</td><td class="r R">R</td><td class="r C">C</td><td class="r R">R</td></tr>
+<tr><td>A4 Briefing y comunicación</td><td class="r C">C</td><td class="r I">I</td><td class="r AR">A/R</td><td class="r C">C</td><td class="r I">I</td></tr>
+<tr><td>A5 Reconocimiento y carrera</td><td class="r A">A</td><td class="r I">I</td><td class="r C">C</td><td class="r I">I</td><td class="r R">R</td></tr>
+<tr><td>A6 Tablero semanal</td><td class="r C">C</td><td class="r AR">A/R</td><td class="r C">C</td><td class="r I">I</td><td class="r I">I</td></tr>
+<tr><td>A7 Reclamos en 48 h</td><td class="r A">A</td><td class="r R">R</td><td class="r C">C</td><td class="r I">I</td><td class="r I">I</td></tr>
+<tr><td>A8 Auditoría cruzada</td><td class="r I">I</td><td class="r AR">A/R</td><td class="r C">C</td><td class="r I">I</td><td class="r I">I</td></tr>
+<tr><td>A9 Guía de escalamiento</td><td class="r AR">A/R</td><td class="r C">C</td><td class="r C">C</td><td class="r I">I</td><td class="r C">C</td></tr></tbody></table></div>
+<p class="note">Cada acción tiene un único "A" (sin duplicidad) y al menos un "R" (sin responsabilidades sin asignar).</p>
+</section><section class="sec" id="direccion">
+<h2>Dirección</h2><p class="lead">Cómo se moviliza al equipo para ejecutar el cambio.</p>
+<div class="grid g2">
+<div class="card"><h3 style="margin-top:0">Liderazgo situacional</h3>Se ajusta al nivel de madurez de cada persona: <b>dirigir</b> a los nuevos (explicar el SOP y supervisar de cerca), <b>apoyar</b> a quienes ya dominan la tarea pero necesitan confianza, y <b>delegar</b> en baristas expertos (mentores). Es apropiado porque el equipo tiene experiencia desigual y mucha rotación.</div>
+<div class="card"><h3 style="margin-top:0">Comunicación interna</h3><ul><li><b>Briefing de 10 min</b> al inicio de turno: metas del día, picos esperados, roles.</li><li><b>Pizarra / canal de mensajería</b> con los indicadores de la semana.</li><li><b>Cierre de turno</b> de 5 min: qué falló y qué se corrige.</li><li>Pasar de comunicación reactiva a proactiva.</li></ul></div>
+<div class="card"><h3 style="margin-top:0">Motivación</h3><ul><li>Reconocimiento semanal visible (no monetario).</li><li>Ruta de crecimiento: barista → barista certificado → mentor → supervisor.</li><li>Reparto equitativo de la carga en el pico.</li></ul></div>
+<div class="card"><h3 style="margin-top:0">Capacitación</h3><ul><li>Capacitación cruzada por estación y certificación.</li><li>Mentoría entre pares.</li><li>Refuerzo según los errores que muestre el tablero.</li></ul></div></div>
+<h3>Decisiones y conflictos durante la implementación</h3>
+<div class="grid g2"><div class="card"><b>Conflictos (protocolo)</b><ol><li>Conversar en privado con el supervisor.</li><li>Si persiste, mediación del gerente en 48 h.</li><li>Acuerdo por escrito y seguimiento en el tablero de clima.</li></ol></div>
+<div class="card"><b>Toma de decisiones</b><ul><li>Operativas del turno: supervisor.</li><li>Cambios al SOP o al presupuesto: gerente con datos del tablero.</li><li>Escalamiento a otras tiendas: gerente + gerencia regional.</li></ul></div></div>
+<h3>Manejo del cambio</h3>
+<div class="fn"><div><b>1. Explicar</b>El porqué del cambio</div><div><b>2. Involucrar</b>Equipo co-crea los SOP</div><div><b>3. Capacitar</b>Certificación por estación</div><div><b>4. Reforzar</b>Reconocer avances</div></div>
+</section><section class="sec" id="control">
+<h2>Control: tablero de indicadores</h2><p class="lead">Cambia el "valor actual" de cada indicador y mira el semáforo y la acción correctiva. Las bases son <span class="tag t-sup">supuestos</span>.</p>
+<div id="kpis"></div>
+<p class="note">Semáforo: verde = meta cumplida; ámbar = al menos 50% del avance entre base y meta; rojo = alerta. El primer indicador en dar alerta suele ser el tiempo de espera (frecuencia diaria).</p>
+</section><section class="sec" id="plan">
+<h2>Plan integral de mejora</h2><p class="lead">Una matriz que conecta objetivo, acción, responsable, recursos, plazo, indicador y resultado. Costos: <span class="tag t-sup">supuestos</span>.</p>
+<div id="planChips"><button class="chip on" data-f="Todas">Todas</button><button class="chip" data-f="Planeación">Planeación</button><button class="chip" data-f="Organización">Organización</button><button class="chip" data-f="Dirección">Dirección</button><button class="chip" data-f="Control">Control</button></div>
+<div class="scroll"><table><thead><tr><th>Acción</th><th>Obj.</th><th>Función</th><th>Descripción</th><th>Responsable</th><th>Recursos</th><th>Costo</th><th>Plazo</th><th>Indicador</th><th>Resultado esperado</th></tr></thead><tbody id="planBody"></tbody></table></div>
+<p id="planTot" class="note" style="font-size:.9rem"></p>
+<button class="btn" id="cutBtn">Simular recorte de presupuesto (-30%)</button>
+<h3>¿Y si cambia un objetivo?</h3>
+<p class="lead">Si un objetivo cambia, deben cambiar también la estructura, la dirección y los indicadores.</p>
+<select id="whatif" style="padding:8px;border-radius:8px;border:1px solid #b8c7c1"><option value="O1">O1 · Velocidad</option><option value="O2">O2 · Estándar</option><option value="O3">O3 · Personas</option><option value="O4">O4 · Datos y cliente</option></select>
+<div class="card" id="whatOut" style="margin-top:10px"></div>
+<h3>Riesgos y contingencia</h3>
+<div class="grid g3"><div class="card"><b>Resistencia del equipo</b><br>Co-crear SOP y reconocer avances.</div><div class="card"><b>Pico de demanda inesperado</b><br>Plan de apoyo cruzado y horarios flexibles.</div><div class="card"><b>Recorte de presupuesto</b><br>Conservar A1, A2, A4, A6; posponer A5 y A9.</div></div>
+</section><section class="sec" id="cierre">
+<h2>Conclusiones, defensa y referencias</h2>
+<h3>Conclusiones (derivadas del análisis)</h3>
+<div class="grid g2">
+<div class="card"><b>1.</b> El problema central es operativo y de personas a la vez: estandarizar sin cuidar al equipo no se sostiene.</div>
+<div class="card"><b>2.</b> Estandarizar y reordenar el pico (O1 y O2) ataca la causa raíz con bajo costo.</div>
+<div class="card"><b>3.</b> Sin dirección (comunicación, reconocimiento, capacitación) la estructura no se ejecuta.</div>
+<div class="card"><b>4.</b> El tablero permite corregir a tiempo y documentar lo que puede escalarse a otras tiendas.</div></div>
+<h3>Recomendaciones</h3>
+<ul><li>Implementar primero A1, A2, A4 y A6 (bajo costo, alto efecto).</li><li>Medir 6 meses antes de decidir el escalamiento.</li><li>Replicar en una segunda tienda fuera de Lima con la guía A9.</li></ul>
+<h3>Banco de preguntas para la defensa <span class="note">(toca para ver la idea de respuesta)</span></h3>
+<div class="card qa"><b>¿Cuál es el problema principal y qué evidencia lo prioriza?</b><div class="ans">Esperas y errores en hora pico por falta de estándar entre turnos, carga desigual y datos sin usar. Evidencia: señales del escenario + indicadores 1 a 3 del tablero.</div></div>
+<div class="card qa"><b>¿Qué objetivo es el más importante y cómo se comprueba?</b><div class="ans">O2 (estandarizar), porque ataca la causa. Se comprueba con el cumplimiento de SOP ≥90% y se refleja en menor espera y menos errores.</div></div>
+<div class="card qa"><b>¿Qué cambio organizacional hace posible la estrategia?</b><div class="ans">Crear el rol de coordinador de operaciones como dueño del estándar y los datos, con supervisores que asignan posiciones en el pico.</div></div>
+<div class="card qa"><b>¿Por qué ese estilo de liderazgo?</b><div class="ans">Situacional: el equipo tiene experiencia desigual y alta rotación; se dirige a los nuevos y se delega en los expertos.</div></div>
+<div class="card qa"><b>¿Qué indicador da la primera alerta y qué corrección se aplica?</b><div class="ans">El tiempo de espera en hora pico (medición diaria). Corrección: reasignar posiciones y apoyar en barra; revisar el SOP de la estación saturada.</div></div>
+<div class="card qa"><b>¿Qué relación causal hay entre una acción y su resultado?</b><div class="ans">A1 (SOP) → mismo método en todos los turnos → menos errores y tiempos más estables → mayor CSAT.</div></div>
+<div class="card qa"><b>¿Qué riesgo podría hacer fracasar la propuesta?</b><div class="ans">La resistencia al cambio del equipo. Se reduce involucrándolo en los SOP, explicando el porqué y reconociendo avances.</div></div>
+<div class="card qa"><b>Si el presupuesto baja 30%, ¿qué conservan y qué posponen?</b><div class="ans">Conservan A1, A2, A4, A6 (y A3, A7, A8, de bajo costo); posponen A5 (carrera/reconocimiento) y A9 (guía de escalamiento).</div></div>
+<h3>Referencias (APA 7)</h3>
+<p class="note">Estado: <b>✔</b> datos confirmados en catálogo o en el documento oficial · <b>⚠</b> se encontró la fuente, pero falta abrirla para confirmar título, autor y fecha antes de entregar. Marcamos como "(s. f.)" lo que no muestra fecha.</p>
+<div class="card" style="font-size:.88rem;line-height:1.55">
+<p><b>Académicas e institucionales</b></p>
+<p>✔ Robbins, S. P., &amp; Coulter, M. K. (2018). <i>Administración</i> (13.ª ed.). Pearson Educación. <span class="note">(Confirmar traductor en la portada.)</span></p>
+<p>⚠ Herzberg, F. (1968). One more time: How do you motivate employees? <i>Harvard Business Review, 46</i>(1), 53-62. <span class="note">(Verificar en biblioteca o Google Académico.)</span></p>
+<p>⚠ Kaplan, R. S., &amp; Norton, D. P. (1992). The balanced scorecard: Measures that drive performance. <i>Harvard Business Review, 70</i>(1), 71-79. <span class="note">(Verificar.)</span></p>
+<p>✔ Congreso de la República del Perú. (2010). <i>Ley n.º 29571: Código de Protección y Defensa del Consumidor</i>. https://leyes.congreso.gob.pe/Documentos/Leyes/29571.pdf</p>
+<p>✔ Presidencia del Consejo de Ministros. (2011). <i>Decreto Supremo n.º 011-2011-PCM: Reglamento del Libro de Reclamaciones</i>. https://www.inei.gob.pe/media/libro_reclamaciones/DS011_2011_PCM.pdf</p>
+<p>✔ Congreso de la República del Perú. (2022). <i>Ley n.º 31435: Ley que modifica la Ley 29571 reduciendo el plazo de atención de reclamos de los consumidores</i>. https://leyes.congreso.gob.pe/Documentos/2021_2026/ADLP/Texto_Consolidado/31435-TXM.pdf</p>
+<p><b>Oficiales de la empresa</b></p>
+<p>⚠ Starbucks Coffee Company. (s. f.). <i>Our Starbucks mission and values</i>. https://about.starbucks.com/mission/</p>
+<p>⚠ Starbucks Coffee Company. (s. f.). <i>Mission and values</i>. https://careers.starbucks.com/culture/mission-and-values/</p>
+<p>⚠ Starbucks Stories. (2024, 18 de enero). <i>Starbucks expande su presencia en Perú con la primera tienda en Juliaca</i>. https://historias.starbucks.com/press/2024/starbucks-expande-su-presencia-en-peru-con-la-primera-tienda-en-juliaca/</p>
+<p><b>Prensa y mercado</b></p>
+<p>⚠ Forbes Perú. (2025, 20 de agosto). <i>Starbucks alista la apertura de más tiendas y formatos en Latinoamérica en medio del cada vez más competitivo negocio de cafeterías</i>. https://forbes.pe/negocios/2025-08-20/starbucks-alista-la-apertura-de-mas-tiendas-y-formatos-en-latinoamerica-en-medio-del-cada-vez-mas-competitivo-negocio-de-cafeterias/</p>
+<p>⚠ Forbes Perú. (2025, 24 de abril). <i>El boom de cafeterías de especialidad en Perú no para: así se reajustan y planean seguir creciendo</i>. https://forbes.pe/negocios/2025-04-24/el-boom-de-cafeterias-de-especialidad-en-peru-no-para-asi-se-reajustan-y-planean-seguir-creciendo/</p>
+<p>⚠ La República. (2024, 21 de agosto). <i>Día del café: peruanos consumen en promedio 1,4 kilos de café al año</i>. https://larepublica.pe/economia/2024/08/21/dia-del-cafe-peruanos-consumen-en-promedio-14-kilos-de-cafe-al-ano-1313319</p>
+</div>
+<p class="note">Total: 12 fuentes (6 académicas/institucionales, 3 oficiales de la empresa y 3 de prensa). El examen pide mínimo 10, con al menos 5 académicas o institucionales y 2 oficiales. Los títulos de prensa salen de la dirección web: ábrelos y copia el título exacto. Citen en el texto con (Autor, año).</p>
+<h3>Lista de verificación antes de entregar</h3>
+<ul class="chk"><li><label><input type="checkbox">El problema priorizado aparece igual en diagnóstico, objetivos, acciones e indicadores.</label></li>
+<li><label><input type="checkbox">Cada objetivo tiene acción, responsable, plazo e indicador.</label></li>
+<li><label><input type="checkbox">Organigrama y RACI coinciden.</label></li>
+<li><label><input type="checkbox">Liderazgo, motivación y comunicación permiten ejecutar el cambio.</label></li>
+<li><label><input type="checkbox">Los indicadores tienen fórmula, meta, frecuencia, fuente, responsable y corrección.</label></li>
+<li><label><input type="checkbox">Datos reales citados y supuestos identificados.</label></li>
+<li><label><input type="checkbox">Referencias en el texto y en APA 7.</label></li>
+<li><label><input type="checkbox">Las diapositivas se entienden sin copiar párrafos.</label></li>
+<li><label><input type="checkbox">Todos conocen la propuesta completa.</label></li></ul>
+</section><section class="sec" id="reloj">
+<h2>Cronómetro de la exposición (12 min)</h2>
+<div class="timer"><div class="clock" id="clock">12:00</div><button class="btn" id="tStart">Iniciar</button><button class="btn alt" id="tPause">Pausar</button><button class="btn alt" id="tReset">Reiniciar</button></div>
+<div class="seg" id="seg"></div>
+<p class="note">8 bloques de 1:30. Escribe quién expone cada bloque. Todos los integrantes deben exponer una parte sustantiva.</p>
+</section></div><script>
+(function(){
+function $(s,r){return (r||document).querySelector(s)}function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+/* tabs */
+$$('.tabs button').forEach(function(b){b.onclick=function(){$$('.tabs button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');$$('section.sec').forEach(function(s){s.classList.toggle('on',s.id===b.dataset.t)});window.scrollTo&&window.scrollTo(0,0)}});
+var f=$('.tabs button');if(f)f.click();else{var s0=$('section.sec');if(s0)s0.classList.add('on')}
+/* flip */
+$$('.flip').forEach(function(c){c.onclick=function(){c.classList.toggle('on')}});
+/* org */
+var ORG={ger:['Gerente de tienda','Línea: máxima autoridad en la tienda. Aprueba SOP, presupuesto y horarios; responde por los 4 objetivos. Preside la revisión semanal del tablero. Tramo de control: 4 (coordinador + 3 supervisores) más apoyo funcional de RR.HH.'],
+coo:['Coordinador de operaciones','Línea/staff: diseña y audita los procedimientos (SOP), administra el tablero de indicadores y consolida reclamos. Autoridad técnica sobre el estándar; no sobre horarios. Tramo: 0 directos (apoyo a 3 supervisores).'],
+sup:['Supervisores de turno (3)','Línea: conducen el briefing, asignan posiciones en hora pico y corrigen errores en el momento. Autoridad sobre su turno. Tramo de control: 6 a 8 baristas/cajeros por turno (supuesto).'],
+bar:['Baristas','Preparan bebidas según SOP, rotan estaciones certificadas y reportan errores o cuellos de botella. Participan en la mejora vía briefing.'],
+caj:['Cajeros / atención','Toman el pedido, verifican datos y comunican tiempos al cliente. Registran reclamos en el formato único.'],
+rrhh:['RR.HH. regional (apoyo)','Staff: asesora en capacitación, clima, rotación y reconocimiento. Sin autoridad de línea sobre la tienda (línea punteada). Coordinación: reunión mensual.']};
+$$('.node').forEach(function(n){n.onclick=function(){$$('.node').forEach(function(x){x.classList.remove('on')});n.classList.add('on');var d=ORG[n.dataset.k];$('#orgInfo').innerHTML='<h3 style="margin-top:0">'+d[0]+'</h3><p>'+d[1]+'</p>'}});
+/* raci hover */
+$$('#raci th[data-c]').forEach(function(th){th.style.cursor='pointer';th.onclick=function(){var i=th.cellIndex;var on=th.dataset.on!=='1';$$('#raci tr').forEach(function(r){var c=r.cells[i];if(c)c.classList.toggle('col-hi',on)});th.dataset.on=on?'1':'0'}});
+/* KPI simulator */
+var K=[
+{n:'Tiempo medio de espera en hora pico',u:'min',fo:'Σ(hora de entrega − hora de pedido) ÷ n.º de pedidos en hora pico',b:9,m:5,low:1,fr:'Diaria',fu:'Marcas de tiempo del POS / pantalla de barra',r:'Supervisor de turno',c:'Reasignar posiciones (apoyo a barra), revisar SOP de la estación saturada.'},
+{n:'Tasa de errores en pedidos',u:'%',fo:'Pedidos con error ÷ pedidos totales × 100',b:4,m:1.5,low:1,fr:'Semanal',fu:'Registro de remakes y reclamos',r:'Supervisor de turno',c:'Reentrenar en la estación con más errores; verificar rotulado de vasos.'},
+{n:'Cumplimiento de SOP entre turnos',u:'%',fo:'Ítems conformes ÷ ítems auditados × 100',b:65,m:90,low:0,fr:'Semanal',fu:'Checklist de auditoría cruzada',r:'Coordinador de operaciones',c:'Coaching 1 a 1 y reforzar capacitación del turno con menor puntaje.'},
+{n:'Rotación mensual del personal',u:'%',fo:'Salidas del mes ÷ plantilla promedio × 100',b:6,m:3,low:1,fr:'Mensual',fu:'Registros de RR.HH.',r:'Gerente de tienda',c:'Entrevistas de permanencia; ajustar horarios y carga por turno.'},
+{n:'Índice de clima laboral',u:'%',fo:'Respuestas favorables ÷ respuestas totales × 100 (encuesta breve)',b:62,m:80,low:0,fr:'Mensual',fu:'Encuesta pulso (5 preguntas)',r:'Gerente de tienda',c:'Reunión de escucha con el equipo y plan de acción en 15 días.'},
+{n:'Satisfacción del cliente (CSAT)',u:'/5',fo:'Suma de calificaciones ÷ n.º de encuestas (QR en ticket)',b:4.0,m:4.5,low:0,fr:'Semanal',fu:'Encuesta QR / app',r:'Gerente de tienda',c:'Analizar comentarios negativos y corregir la causa en el briefing.'},
+{n:'Reclamos resueltos en 48 h',u:'%',fo:'Reclamos cerrados ≤48 h ÷ reclamos totales × 100',b:50,m:90,low:0,fr:'Semanal',fu:'Libro/registro de reclamaciones',r:'Coordinador de operaciones',c:'Escalar al gerente los casos con más de 24 h; revisar el flujo de atención.'}];
+var kb=$('#kpis');
+if(kb){K.forEach(function(k,i){var d=document.createElement('div');d.className='kpi';
+d.innerHTML='<div><h4>'+(i+1)+'. '+k.n+'</h4><small>Base (supuesto): '+k.b+k.u+' · Meta: '+(k.low?'≤ ':'≥ ')+k.m+k.u+' · '+k.fr+'</small><br><small><b>Fórmula:</b> '+k.fo+'</small><br><small><b>Fuente:</b> '+k.fu+' · <b>Resp.:</b> '+k.r+'</small></div><div><label class="note">Valor actual</label><input type="number" step="0.1" value="'+k.b+'"><div class="bar"><i></i></div></div><div class="out"></div>';
+kb.appendChild(d);var inp=d.querySelector('input');
+function up(){var v=parseFloat(inp.value);if(isNaN(v))return;var p=(v-k.b)/(k.m-k.b);p=Math.max(0,Math.min(1,p));var cls=p>=1?'s-ok':p>=.5?'s-am':'s-rd';var lbl=p>=1?'Meta cumplida':p>=.5?'En camino (≥50% del avance)':'ALERTA: desviación';
+d.querySelector('.bar i').style.width=(p*100)+'%';d.querySelector('.out').innerHTML='<span class="sem '+cls+'"></span><b>'+lbl+'</b>'+(p<1?'<br><small><b>Acción correctiva:</b> '+k.c+'</small>':'<br><small>Mantener y documentar la práctica.</small>')}
+inp.oninput=up;up()})}
+/* plan */
+var P=[
+['A1','O2','Organización','Mapear y estandarizar 5 procesos críticos (SOP visuales)','Coordinador de operaciones','Tiempo del coordinador, impresión de guías',  'Sem. 1-6','Cumplimiento de SOP',2000,1,'Mismo estándar en los 3 turnos'],
+['A2','O1','Organización','Rediseñar posiciones en hora pico (barra, caja, bebidas frías, entrega)','Supervisores de turno','Reordenar layout, ajuste de horarios',  'Sem. 3-6','Tiempo de espera',1000,1,'Menos cuellos de botella'],
+['A3','O2','Dirección','Capacitación cruzada y certificación por estación','Gerente + RR.HH. regional','Horas de capacitación, instructor interno','Mes 2-4','Errores en pedidos',6000,1,'Equipos polivalentes'],
+['A4','O3','Dirección','Briefing de 10 min por turno y canal de comunicación interna','Supervisores de turno','10 min por turno, pizarra/grupo de mensajería','Sem. 2 en adelante','Clima laboral',500,1,'Comunicación proactiva, no reactiva'],
+['A5','O3','Dirección','Reconocimiento y ruta de crecimiento del barista (mentoría)','Gerente + RR.HH. regional','Incentivos no monetarios, mentoría','Mes 3-6','Rotación mensual',4000,0,'Menor rotación'],
+['A6','O4','Control','Tablero semanal de 7 indicadores y reunión de revisión','Coordinador de operaciones','Hoja de cálculo, 30 min semanales','Sem. 2 en adelante','Cumplimiento del tablero (reuniones realizadas)',800,1,'Decisiones con datos'],
+['A7','O4','Control','Protocolo de reclamos con cierre en 48 h y análisis de causas','Coordinador de operaciones','Formato único, encuesta QR','Sem. 4 en adelante','Reclamos resueltos en 48 h',300,1,'Cliente escuchado, causas corregidas'],
+['A8','O2','Control','Auditoría cruzada de turnos con checklist','Coordinador de operaciones','Checklist, 1 auditoría semanal','Mes 2 en adelante','Cumplimiento de SOP',200,1,'Detección temprana de desvíos'],
+['A9','O4','Planeación','Guía de escalamiento: documentar lecciones para otras tiendas','Gerente + gerencia regional','Informe de resultados y plantillas','Mes 5-6','Tiendas con SOP replicable',1500,0,'Base para crecer fuera de Lima']];
+var pb=$('#planBody');
+if(pb){var cur='Todas',cut=false;
+function draw(){pb.innerHTML='';var tot=0,keep=0;P.forEach(function(a){tot+=a[8];if(a[9])keep+=a[8];if(cur!=='Todas'&&a[2]!==cur)return;var tr=document.createElement('tr');if(cut&&!a[9])tr.className='off';
+tr.innerHTML='<td><b>'+a[0]+'</b></td><td>'+a[1]+'</td><td>'+a[2]+'</td><td>'+a[3]+'</td><td>'+a[4]+'</td><td>'+a[5]+'</td><td>S/ '+a[8].toLocaleString('es-PE')+'</td><td>'+a[6]+'</td><td>'+a[7]+'</td><td>'+a[10]+'</td>';pb.appendChild(tr)});
+$('#planTot').innerHTML=cut?'Presupuesto recortado 30%: se conservan A1, A2, A3, A4, A6, A7 y A8 = <b>S/ '+keep.toLocaleString('es-PE')+'</b> (de S/ '+tot.toLocaleString('es-PE')+'). Se posponen A5 y A9 (tachadas).':'Presupuesto total (supuesto): <b>S/ '+tot.toLocaleString('es-PE')+'</b>'}
+$$('#planChips .chip').forEach(function(c){c.onclick=function(){$$('#planChips .chip').forEach(function(x){x.classList.remove('on')});c.classList.add('on');cur=c.dataset.f;draw()}});
+$('#cutBtn').onclick=function(){cut=!cut;this.textContent=cut?'Restaurar presupuesto':'Simular recorte de presupuesto (-30%)';draw()};draw()}
+/* what-if objective */
+var W={O1:['Organización: A2 redefine posiciones y flujo en hora pico.','Dirección: A4 briefing que asigna roles antes del pico.','Control: indicadores 1 (espera) y 2 (errores).'],
+O2:['Organización: A1 SOP únicos; coordinador como dueño del estándar.','Dirección: A3 capacitación cruzada y certificación.','Control: indicador 3 (SOP) y A8 auditoría cruzada.'],
+O3:['Organización: ruta de crecimiento y roles de mentor.','Dirección: A4 comunicación y A5 reconocimiento; estilo situacional.','Control: indicadores 4 (rotación) y 5 (clima).'],
+O4:['Organización: el coordinador pasa a analizar datos y reclamos.','Dirección: cultura de decidir con datos en el briefing.','Control: A6 tablero, indicadores 6 (CSAT) y 7 (reclamos 48 h).']};
+var ws=$('#whatif');if(ws){function wr(){$('#whatOut').innerHTML='<ul>'+W[ws.value].map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'}ws.onchange=wr;wr()}
+/* QA */
+$$('.qa').forEach(function(q){q.onclick=function(){q.classList.toggle('on')}});
+/* checklist */
+var store={};try{store=JSON.parse(localStorage.getItem('sbx_chk')||'{}')}catch(e){}
+$$('ul.chk input').forEach(function(c,i){c.checked=!!store[i];c.onchange=function(){store[i]=c.checked;try{localStorage.setItem('sbx_chk',JSON.stringify(store))}catch(e){}}});
+/* timer */
+var SEG=[['Portada, empresa y reto',90],['Diagnóstico',90],['Planeación',90],['Organización',90],['Dirección',90],['Control',90],['Plan integral y riesgos',90],['Conclusiones',90]];
+var sg=$('#seg');
+if(sg){var t=0,run=null,total=720;SEG.forEach(function(s,i){var d=document.createElement('div');d.innerHTML='<b>'+(i+1)+'. '+s[0]+'</b><br>1:30<input placeholder="Integrante...">';sg.appendChild(d)});
+function fmt(x){var m=Math.floor(x/60),s=x%60;return (m<10?'0':'')+m+':'+(s<10?'0':'')+s}
+function upd(){$('#clock').textContent=fmt(Math.max(0,total-t));$('#clock').style.color=t>total?'#c0392b':'';var idx=Math.min(7,Math.floor(t/90));$$('#seg>div').forEach(function(d,i){d.className=i===idx&&t<total?'on':i<idx?'done':''})}
+$('#tStart').onclick=function(){if(run)return;run=setInterval(function(){t++;upd()},1000)};
+$('#tPause').onclick=function(){clearInterval(run);run=null};
+$('#tReset').onclick=function(){clearInterval(run);run=null;t=0;upd()};upd()}
+})();
+</script></body></html>
