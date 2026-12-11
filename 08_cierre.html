@@ -1,117 +1,140 @@
-<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>8 · Cierre y defensa</title><style>
-:root{--g:#00704A;--gd:#1E3932;--gl:#D4E9E2;--cream:#F2F0EB;--gold:#CBA258;--ink:#1c1c1c;--mut:#5c6b66;--red:#c0392b;--amb:#d89b00;--ok:#1e8e5a}
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>8 · Cierre</title><style>
+:root{--g:#00704A;--gd:#1E3932;--soft:#F6F4EE;--line:#E7E2D6;--ink:#26332F;--mut:#6B7872;--gold:#B8935A;--clay:#A4513F}
 *{box-sizing:border-box}
-body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.45}
-.wrap{max-width:1100px;margin:0 auto;padding:16px}
-header.hero{background:linear-gradient(135deg,var(--gd),var(--g));color:#fff;border-radius:18px;padding:26px 28px;margin-bottom:14px}
-header.hero h1{margin:0 0 6px;font-size:1.7rem}header.hero p{margin:0;opacity:.9}
-.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;position:sticky;top:0;background:#fff;padding:8px 0;z-index:5}
-.tabs button{border:1px solid var(--g);background:#fff;color:var(--g);padding:8px 14px;border-radius:999px;font-weight:600;cursor:pointer;font-size:.9rem}
-.tabs button.on,.tabs button:hover{background:var(--g);color:#fff}
-section.sec{display:none;animation:f .3s}section.sec.on{display:block}
-@keyframes f{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
-h2{color:var(--gd);margin:6px 0 4px;font-size:1.45rem}h3{color:var(--g);margin:18px 0 8px}
-.lead{color:var(--mut);margin:0 0 12px}
-.grid{display:grid;gap:12px}.g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
-.card{background:var(--cream);border-radius:14px;padding:14px 16px}
-.card.w{background:#fff;border:1px solid #dfe6e3}
-.big{background:var(--gd);color:#fff;border-radius:14px;padding:18px 20px;font-size:1.1rem}
-.tag{display:inline-block;font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:999px;margin-right:4px}
-.t-real{background:var(--gl);color:var(--gd)}.t-sim{background:#fbe9c4;color:#7a5a00}.t-sup{background:#fde0dc;color:#8a2a1f}
-.flip{perspective:900px;height:150px;cursor:pointer}
-.flip .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
-.flip.on .in{transform:rotateY(180deg)}
-.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;justify-content:center;overflow:auto;font-size:.88rem}
-.flip .f{background:var(--g);color:#fff;font-size:1.05rem;font-weight:700;text-align:center;align-items:center}
-.flip .b{background:var(--cream);transform:rotateY(180deg);border:2px solid var(--g)}
-.foda{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.foda .q{border-radius:14px;padding:12px 14px}.foda h4{margin:0 0 6px}.foda ul{margin:0;padding-left:18px;font-size:.9rem}
-.q.f1{background:#dcefe7}.q.d1{background:#fde5e1}.q.o1{background:#e2ecf7}.q.a1{background:#fbeccb}
-@media(max-width:600px){.foda{grid-template-columns:1fr}}
-table{border-collapse:collapse;width:100%;font-size:.85rem}th{background:var(--gd);color:#fff;text-align:left;padding:8px}td{padding:7px 8px;border-bottom:1px solid #e3e8e6;vertical-align:top}
-tr:hover td{background:#f6faf8}.scroll{overflow-x:auto;border-radius:12px;border:1px solid #dfe6e3}
-.chip{border:1px solid var(--g);background:#fff;color:var(--g);border-radius:999px;padding:5px 12px;cursor:pointer;font-weight:600;font-size:.82rem;margin:0 4px 6px 0}
-.chip.on{background:var(--g);color:#fff}
-.smart{border-left:6px solid var(--g);background:var(--cream);padding:10px 14px;border-radius:0 12px 12px 0;margin-bottom:10px}
-.smart b{color:var(--gd)}
-.org{display:flex;flex-direction:column;align-items:center;gap:0}
-.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;position:relative;padding-top:18px}
-.row:before{content:"";position:absolute;top:0;left:50%;height:18px;border-left:2px solid var(--g)}
+html{scroll-behavior:smooth}
+body{margin:0;font:17px/1.65 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:#fff}
+.wrap{max-width:920px;margin:0 auto;padding:0 22px 70px}
+.top{display:flex;align-items:center;gap:12px;padding:18px 0 6px}
+.top img{width:40px;height:40px;border-radius:50%}
+.top b{color:var(--gd);font-size:1rem}.top span{color:var(--mut);font-size:.9rem;display:block;font-weight:400}
+nav.tabs{position:sticky;top:0;z-index:9;background:#fff;display:flex;gap:4px;overflow-x:auto;white-space:nowrap;border-bottom:1px solid var(--line);margin:0 -22px 26px;padding:0 22px}
+nav.tabs button{border:0;background:none;padding:14px 12px;font:inherit;font-size:.92rem;color:var(--mut);cursor:pointer;border-bottom:3px solid transparent}
+nav.tabs button:hover{color:var(--g)}
+nav.tabs button.on{color:var(--g);border-bottom-color:var(--g);font-weight:600}
+section.sec{display:none}section.sec.on{display:block;animation:f .35s}
+@keyframes f{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.banner{position:relative;overflow:hidden;border-radius:22px;min-height:230px;padding:34px 38px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;
+ background:linear-gradient(90deg,rgba(30,57,50,.92) 0%,rgba(30,57,50,.74) 38%,rgba(30,57,50,.2) 80%,rgba(30,57,50,.05) 100%),var(--img) var(--pos,center)/var(--size,cover) no-repeat}
+.banner.logo{background:linear-gradient(120deg,#1E3932 0%,#0b5a3d 100%)}
+.banner.logo:after{content:"";position:absolute;right:-30px;top:50%;width:260px;height:260px;margin-top:-130px;border-radius:50%;background:url(img/logo.png) center/cover;opacity:.28}
+.banner small{letter-spacing:.16em;text-transform:uppercase;font-size:.74rem;opacity:.85}
+.banner h2{color:#fff;font-size:clamp(1.9rem,5.5vw,2.7rem);margin:6px 0 8px;font-weight:700;line-height:1.1}
+.banner p{margin:0;max-width:470px;font-size:1.05rem;opacity:.95}
+.say{font-size:clamp(1.2rem,3vw,1.5rem);line-height:1.45;color:var(--gd);margin:46px 0;padding-left:20px;border-left:3px solid var(--gold)}
+.blk{margin:50px 0}
+h3{font-size:1.2rem;color:var(--gd);margin:0 0 6px}
+.sub{color:var(--mut);margin:0 0 22px;font-size:.95rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.c{background:var(--soft);border-radius:18px;padding:24px}
+.c h4{margin:12px 0 4px;font-size:1.05rem;color:var(--gd)}.c p{margin:0;color:var(--mut);font-size:.95rem}
+.ic svg{width:30px;height:30px;stroke:var(--g);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.note{font-size:.85rem;color:var(--mut)}
+.mark{color:var(--clay);font-weight:700}
+details.more{margin-top:50px;border-top:1px solid var(--line);padding-top:8px}
+details.more>summary{cursor:pointer;color:var(--g);font-weight:600;padding:14px 0;list-style:none}
+details.more>summary::before{content:"+ ";font-weight:700}
+details.more[open]>summary::before{content:"– "}
+details.more>summary::-webkit-details-marker{display:none}
+details.q{border-bottom:1px solid var(--line);padding:2px 0}
+details.q>summary{cursor:pointer;padding:12px 0;font-weight:600;color:var(--gd)}
+details.q p{margin:0 0 14px;color:var(--mut);font-size:.95rem}
+figure{margin:0}figure img{width:100%;max-height:340px;object-fit:cover;border-radius:18px;display:block}
+figcaption{font-size:.82rem;color:var(--mut);margin-top:8px}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.pill{border:1px solid var(--line);background:#fff;color:var(--gd);padding:9px 18px;border-radius:999px;font:inherit;font-size:.93rem;cursor:pointer}
+.pill:hover{border-color:var(--g)}.pill.on{background:var(--gd);border-color:var(--gd);color:#fff}
+.panel{background:var(--soft);border-radius:16px;padding:20px 24px;min-height:70px}
+.foda{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.foda>div{border-radius:18px;padding:22px 24px;background:var(--soft)}
+.foda h4{margin:0 0 8px;color:var(--g)}.foda ul{margin:0;padding-left:18px;color:var(--ink);font-size:.95rem}
+.foda li{margin:4px 0}
+@media(max-width:620px){.foda{grid-template-columns:1fr}.banner{padding:26px 24px}}
+.problem{background:var(--gd);color:#fff;border-radius:20px;padding:30px 32px;font-size:1.2rem;line-height:1.5}
+.problem small{display:block;letter-spacing:.14em;text-transform:uppercase;font-size:.74rem;opacity:.7;margin-bottom:8px}
+.obj{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+.obj .c{text-align:left}
+.big{font-size:2rem;font-weight:700;color:var(--g);line-height:1.1;margin:10px 0 6px}
+.big i{font-style:normal;color:var(--mut);font-weight:400;font-size:1.2rem;margin:0 4px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.steps div{border-top:3px solid var(--g);padding-top:12px;font-size:.95rem}.steps b{display:block;color:var(--gd)}
+.org{display:flex;flex-direction:column;align-items:center;padding:10px 0}
+.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;position:relative;padding-top:22px}
+.row:before{content:"";position:absolute;top:0;left:50%;height:22px;border-left:2px solid var(--line)}
 .org .row:first-child{padding-top:0}.org .row:first-child:before{display:none}
-.node{background:#fff;border:2px solid var(--g);border-radius:12px;padding:8px 12px;font-weight:700;color:var(--gd);cursor:pointer;text-align:center;font-size:.88rem;min-width:130px}
-.node small{display:block;font-weight:400;color:var(--mut)}
-.node.on,.node:hover{background:var(--g);color:#fff}.node.on small,.node:hover small{color:#e8f5ef}
+.node{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:10px 16px;color:var(--gd);cursor:pointer;text-align:center;font:inherit;font-weight:600;font-size:.92rem;min-width:140px}
+.node small{display:block;font-weight:400;color:var(--mut);font-size:.8rem}
+.node:hover{border-color:var(--g)}.node.on{background:var(--g);border-color:var(--g);color:#fff}.node.on small{color:#dff1e9}
 .node.staff{border-style:dashed}
-#orgInfo{margin-top:14px;min-height:90px}
+#orgInfo{margin-top:20px}
+.scroll{overflow-x:auto;border-radius:14px;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th{background:var(--soft);color:var(--gd);text-align:left;padding:10px 12px;font-weight:600}
+td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
 td.r{text-align:center;font-weight:700}
-td.A,td.AR{background:#cfe8dc;color:var(--gd)}td.R{background:#e6f1fb;color:#1d4e89}td.C{background:#fbf0d3;color:#7a5a00}td.I{color:#889}
-.col-hi{outline:2px solid var(--gold)}
-.kpi{display:grid;grid-template-columns:1.2fr .8fr 1.6fr;gap:12px;align-items:center;border:1px solid #dfe6e3;border-radius:14px;padding:12px 14px;margin-bottom:10px}
-.kpi h4{margin:0;color:var(--gd)}.kpi small{color:var(--mut)}
-@media(max-width:820px){.kpi{grid-template-columns:1fr}.fn div{min-width:140px}h2{font-size:1.25rem}}
-.kpi input{width:100%;padding:8px;border:1px solid #b8c7c1;border-radius:8px;font-size:1rem}
-.sem{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:6px;vertical-align:middle;background:#aaa}
-.s-ok{background:var(--ok)}.s-am{background:var(--amb)}.s-rd{background:var(--red)}
-.bar{height:8px;background:#e3e8e6;border-radius:8px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--g);width:0;transition:width .3s}
-.fn{display:flex;gap:6px;align-items:stretch;flex-wrap:wrap}
-.fn div{flex:1;min-width:160px;background:var(--g);color:#fff;border-radius:12px;padding:10px 12px;font-size:.85rem;position:relative}
-.fn div b{display:block;font-size:1rem}.fn div:nth-child(2){background:#0a5c40}.fn div:nth-child(3){background:#1E3932}.fn div:nth-child(4){background:#7a5a00}
-.btn{background:var(--g);color:#fff;border:0;border-radius:10px;padding:9px 16px;font-weight:700;cursor:pointer}
+td.A,td.AR{background:#dcefe6;color:var(--gd)}td.R{background:#e8eff6;color:#244e7a}td.C{background:#f6efdc;color:#7a5f22}td.I{color:#9aa5a0}
+.col-hi{outline:2px solid var(--gold);outline-offset:-2px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin:0 0 14px;font-size:.88rem;color:var(--mut)}
+.kp{display:grid;grid-template-columns:1.3fr .7fr 1.2fr;gap:20px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}
+.kp h4{margin:0 0 2px;color:var(--gd);font-size:1.05rem}.kp .goal{color:var(--mut);font-size:.9rem}
+.kp input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:12px;font-size:1.2rem;color:var(--gd)}
+.kp label{font-size:.78rem;color:var(--mut);display:block;margin-bottom:4px}
+.kp .out{font-size:.92rem}
+.kp details{margin-top:6px;font-size:.85rem;color:var(--mut)}.kp summary{cursor:pointer;color:var(--g)}
+.sem{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;background:#bbb}
+.s-ok{background:#2e9e6b}.s-am{background:#d6a529}.s-rd{background:#c4574a}
+.bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--g);width:0;transition:width .3s}
+@media(max-width:760px){.kp{grid-template-columns:1fr;gap:12px}}
+.btn{background:var(--g);color:#fff;border:0;border-radius:12px;padding:11px 22px;font:inherit;font-weight:600;cursor:pointer}
 .btn.alt{background:#fff;color:var(--g);border:1px solid var(--g)}
-.off{opacity:.38;text-decoration:line-through}
-.qa{cursor:pointer}.qa .ans{display:none;margin-top:8px;font-size:.88rem;color:#2b3b36}.qa.on .ans{display:block}
-.qa b{color:var(--gd)}
-ul.chk{list-style:none;padding:0}ul.chk li{padding:6px 0;border-bottom:1px dashed #cfd9d5}ul.chk input{margin-right:8px;transform:scale(1.2)}
-.timer{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.clock{font-size:2.4rem;font-weight:800;color:var(--gd);font-variant-numeric:tabular-nums}
-.seg{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-.seg div{flex:1;min-width:120px;border:1px solid #cfd9d5;border-radius:10px;padding:6px 8px;font-size:.78rem;background:#fff}
-.seg div.on{background:var(--g);color:#fff}.seg div.done{background:var(--gl)}
-.seg input{width:100%;border:0;border-bottom:1px dashed #889;background:transparent;font-size:.78rem;margin-top:3px;color:inherit}
+.grp{margin:0 0 30px}.grp h4{margin:0 0 4px;color:var(--gd)}.grp .goal{color:var(--mut);font-size:.9rem;margin-bottom:8px}
+.grp ul{list-style:none;margin:0;padding:0}
+.grp li{padding:10px 0;border-top:1px solid var(--line);font-size:.95rem;transition:opacity .2s}
+.grp li span{color:var(--mut);display:block;font-size:.85rem}
+.grp li.off{opacity:.3;text-decoration:line-through}
+select{font:inherit;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--gd)}
+ul.chk{list-style:none;padding:0}ul.chk li{padding:8px 0;border-top:1px solid var(--line);font-size:.95rem}ul.chk input{margin-right:10px;transform:scale(1.15)}
+.clock{font-size:3.4rem;font-weight:700;color:var(--gd);font-variant-numeric:tabular-nums;line-height:1}
+.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:26px}
+.seg div{border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:.88rem}
+.seg div.on{background:var(--g);border-color:var(--g);color:#fff}.seg div.done{background:var(--soft)}
+.seg input{width:100%;border:0;border-bottom:1px dashed #aab;background:transparent;font:inherit;font-size:.85rem;margin-top:6px;color:inherit}
 .seg div.on input::placeholder{color:#d7efe6}
-.note{font-size:.8rem;color:var(--mut)}
-.imgslot{border:2px dashed #b8c7c1;border-radius:14px;padding:22px;text-align:center;color:var(--mut);font-size:.85rem;background:#fafcfb}
-</style></head><body><div class="wrap"><div style="display:flex;gap:10px;align-items:center;margin-bottom:6px"><img src="img/logo.png" alt="Logo Starbucks" style="width:38px;height:38px;border-radius:50%"><b style="color:#1E3932">Starbucks Perú · Administración Global</b></div><section class="sec" id="cierre">
-<h2>Conclusiones, defensa y referencias</h2>
-<h3>Conclusiones (derivadas del análisis)</h3>
-<div class="grid g2">
-<div class="card"><b>1.</b> El problema central es operativo y de personas a la vez: estandarizar sin cuidar al equipo no se sostiene.</div>
-<div class="card"><b>2.</b> Estandarizar y reordenar el pico (O1 y O2) ataca la causa raíz con bajo costo.</div>
-<div class="card"><b>3.</b> Sin dirección (comunicación, reconocimiento, capacitación) la estructura no se ejecuta.</div>
-<div class="card"><b>4.</b> El tablero permite corregir a tiempo y documentar lo que puede escalarse a otras tiendas.</div></div>
-<h3>Recomendaciones</h3>
-<ul><li>Implementar primero A1, A2, A4 y A6 (bajo costo, alto efecto).</li><li>Medir 6 meses antes de decidir el escalamiento.</li><li>Replicar en una segunda tienda fuera de Lima con la guía A9.</li></ul>
-<h3>Banco de preguntas para la defensa <span class="note">(toca para ver la idea de respuesta)</span></h3>
-<div class="card qa"><b>¿Cuál es el problema principal y qué evidencia lo prioriza?</b><div class="ans">Esperas y errores en hora pico por falta de estándar entre turnos, carga desigual y datos sin usar. Evidencia: señales del escenario + indicadores 1 a 3 del tablero.</div></div>
-<div class="card qa"><b>¿Qué objetivo es el más importante y cómo se comprueba?</b><div class="ans">O2 (estandarizar), porque ataca la causa. Se comprueba con el cumplimiento de SOP ≥90% y se refleja en menor espera y menos errores.</div></div>
-<div class="card qa"><b>¿Qué cambio organizacional hace posible la estrategia?</b><div class="ans">Crear el rol de coordinador de operaciones como dueño del estándar y los datos, con supervisores que asignan posiciones en el pico.</div></div>
-<div class="card qa"><b>¿Por qué ese estilo de liderazgo?</b><div class="ans">Situacional: el equipo tiene experiencia desigual y alta rotación; se dirige a los nuevos y se delega en los expertos.</div></div>
-<div class="card qa"><b>¿Qué indicador da la primera alerta y qué corrección se aplica?</b><div class="ans">El tiempo de espera en hora pico (medición diaria). Corrección: reasignar posiciones y apoyar en barra; revisar el SOP de la estación saturada.</div></div>
-<div class="card qa"><b>¿Qué relación causal hay entre una acción y su resultado?</b><div class="ans">A1 (SOP) → mismo método en todos los turnos → menos errores y tiempos más estables → mayor CSAT.</div></div>
-<div class="card qa"><b>¿Qué riesgo podría hacer fracasar la propuesta?</b><div class="ans">La resistencia al cambio del equipo. Se reduce involucrándolo en los SOP, explicando el porqué y reconociendo avances.</div></div>
-<div class="card qa"><b>Si el presupuesto baja 30%, ¿qué conservan y qué posponen?</b><div class="ans">Conservan A1, A2, A4, A6 (y A3, A7, A8, de bajo costo); posponen A5 (carrera/reconocimiento) y A9 (guía de escalamiento).</div></div>
-<h3>Referencias (APA 7)</h3>
-<p class="note">Estado: <b>✔</b> datos confirmados en catálogo o en el documento oficial · <b>⚠</b> se encontró la fuente, pero falta abrirla para confirmar título, autor y fecha antes de entregar. Marcamos como "(s. f.)" lo que no muestra fecha.</p>
-<div class="card" style="font-size:.88rem;line-height:1.55">
-<p><b>Académicas e institucionales</b></p>
-<p>✔ Robbins, S. P., &amp; Coulter, M. K. (2018). <i>Administración</i> (13.ª ed.). Pearson Educación. <span class="note">(Confirmar traductor en la portada.)</span></p>
-<p>⚠ Herzberg, F. (1968). One more time: How do you motivate employees? <i>Harvard Business Review, 46</i>(1), 53-62. <span class="note">(Verificar en biblioteca o Google Académico.)</span></p>
-<p>⚠ Kaplan, R. S., &amp; Norton, D. P. (1992). The balanced scorecard: Measures that drive performance. <i>Harvard Business Review, 70</i>(1), 71-79. <span class="note">(Verificar.)</span></p>
-<p>✔ Congreso de la República del Perú. (2010). <i>Ley n.º 29571: Código de Protección y Defensa del Consumidor</i>. https://leyes.congreso.gob.pe/Documentos/Leyes/29571.pdf</p>
-<p>✔ Presidencia del Consejo de Ministros. (2011). <i>Decreto Supremo n.º 011-2011-PCM: Reglamento del Libro de Reclamaciones</i>. https://www.inei.gob.pe/media/libro_reclamaciones/DS011_2011_PCM.pdf</p>
-<p>✔ Congreso de la República del Perú. (2022). <i>Ley n.º 31435: Ley que modifica la Ley 29571 reduciendo el plazo de atención de reclamos de los consumidores</i>. https://leyes.congreso.gob.pe/Documentos/2021_2026/ADLP/Texto_Consolidado/31435-TXM.pdf</p>
-<p><b>Oficiales de la empresa</b></p>
-<p>⚠ Starbucks Coffee Company. (s. f.). <i>Our Starbucks mission and values</i>. https://about.starbucks.com/mission/</p>
-<p>⚠ Starbucks Coffee Company. (s. f.). <i>Mission and values</i>. https://careers.starbucks.com/culture/mission-and-values/</p>
-<p>⚠ Starbucks Stories. (2024, 18 de enero). <i>Starbucks expande su presencia en Perú con la primera tienda en Juliaca</i>. https://historias.starbucks.com/press/2024/starbucks-expande-su-presencia-en-peru-con-la-primera-tienda-en-juliaca/</p>
-<p><b>Prensa y mercado</b></p>
-<p>⚠ Forbes Perú. (2025, 20 de agosto). <i>Starbucks alista la apertura de más tiendas y formatos en Latinoamérica en medio del cada vez más competitivo negocio de cafeterías</i>. https://forbes.pe/negocios/2025-08-20/starbucks-alista-la-apertura-de-mas-tiendas-y-formatos-en-latinoamerica-en-medio-del-cada-vez-mas-competitivo-negocio-de-cafeterias/</p>
-<p>⚠ Forbes Perú. (2025, 24 de abril). <i>El boom de cafeterías de especialidad en Perú no para: así se reajustan y planean seguir creciendo</i>. https://forbes.pe/negocios/2025-04-24/el-boom-de-cafeterias-de-especialidad-en-peru-no-para-asi-se-reajustan-y-planean-seguir-creciendo/</p>
-<p>⚠ La República. (2024, 21 de agosto). <i>Día del café: peruanos consumen en promedio 1,4 kilos de café al año</i>. https://larepublica.pe/economia/2024/08/21/dia-del-cafe-peruanos-consumen-en-promedio-14-kilos-de-cafe-al-ano-1313319</p>
-</div>
-<p class="note">Total: 12 fuentes (6 académicas/institucionales, 3 oficiales de la empresa y 3 de prensa). El examen pide mínimo 10, con al menos 5 académicas o institucionales y 2 oficiales. Los títulos de prensa salen de la dirección web: ábrelos y copia el título exacto. Citen en el texto con (Autor, año).</p>
-<h3>Lista de verificación antes de entregar</h3>
-<ul class="chk"><li><label><input type="checkbox">El problema priorizado aparece igual en diagnóstico, objetivos, acciones e indicadores.</label></li>
+</style></head><body><div class="wrap"><section class="sec" id="cierre"><div class="banner logo" style=""><small>08 · Cierre</small><h2>Conclusiones</h2><p>Lo que aprendimos y lo que recomendamos.</p></div>
+<p class="say">Las cuatro funciones <b>funcionan como un solo sistema</b>: si una falla, las demás se debilitan.</p>
+<div class="blk"><h3>Cuatro conclusiones</h3><div class="cards">
+<div class="c"><h4>1</h4><p>El problema es de método y de personas a la vez. Estandarizar sin cuidar al equipo no se sostiene.</p></div>
+<div class="c"><h4>2</h4><p>Ordenar la hora pico y unificar el método ataca la causa con bajo costo.</p></div>
+<div class="c"><h4>3</h4><p>Sin dirección (comunicación, reconocimiento, capacitación) la estructura no se ejecuta.</p></div>
+<div class="c"><h4>4</h4><p>El tablero permite corregir a tiempo y documentar lo que se puede repetir en otras tiendas.</p></div></div></div>
+<div class="blk"><h3>Qué recomendamos</h3><div class="cards"><div class="c"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span><h4>Empezar por lo simple</h4><p>Procedimientos únicos, posiciones en el pico, briefing y tablero.</p></div><div class="c"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 20V10M11 20V4M17 20v-7M3 20h18"/></svg></span><h4>Medir 6 meses</h4><p>Antes de decidir el crecimiento.</p></div><div class="c"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 9l1.2-5h13.6L20 9M4 9v11h16V9M4 9c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3"/></svg></span><h4>Repetir con cuidado</h4><p>Usar la guía en una segunda tienda fuera de Lima.</p></div></div></div>
+<details class="more"><summary>Preguntas que puede hacer el docente</summary>
+<details class="q"><summary>¿Cuál es el problema principal y qué evidencia lo prioriza?</summary><p>Esperas y errores en hora pico por falta de un método común, carga desigual y datos sin usar. La evidencia son las señales del escenario y los indicadores de espera, errores y cumplimiento.</p></details>
+<details class="q"><summary>¿Qué objetivo es el más importante y cómo se comprueba?</summary><p>El método común en todos los turnos, porque ataca la causa. Se comprueba con el cumplimiento del procedimiento (65 % a 90 %).</p></details>
+<details class="q"><summary>¿Qué cambio organizacional hace posible la estrategia?</summary><p>Crear el coordinador de operaciones como dueño del método y de los datos, y que los supervisores repartan posiciones en el pico.</p></details>
+<details class="q"><summary>¿Por qué ese estilo de liderazgo?</summary><p>Porque el equipo tiene experiencia desigual y rotación alta: se guía a los nuevos y se delega en los que ya dominan.</p></details>
+<details class="q"><summary>¿Qué indicador da la primera alerta?</summary><p>El tiempo de espera en hora pico, que se mide a diario. Se corrige reasignando posiciones y apoyando la barra.</p></details>
+<details class="q"><summary>¿Qué relación causal hay entre una acción y su resultado?</summary><p>Procedimiento único, mismo método en todos los turnos, menos errores y tiempos más estables, mejor satisfacción del cliente.</p></details>
+<details class="q"><summary>¿Qué riesgo podría hacer fracasar la propuesta?</summary><p>La resistencia del equipo. Se reduce explicando el porqué, involucrándolo y reconociendo avances.</p></details>
+<details class="q"><summary>Si el presupuesto baja 30 %, ¿qué conservan y qué posponen?</summary><p>Se conserva todo lo esencial y de bajo costo. Se posponen el reconocimiento y ruta de carrera, y la guía de réplica.</p></details></details>
+<details class="more"><summary>Ver referencias (APA 7)</summary>
+<p class="note">✔ confirmada en catálogo o documento oficial · ⚠ falta abrirla para confirmar título, autor y fecha antes de entregar.</p>
+<p style="font-size:.9rem;line-height:1.7"><b>Académicas e institucionales</b><br>
+✔ Robbins, S. P., &amp; Coulter, M. K. (2018). <i>Administración</i> (13.ª ed.). Pearson Educación.<br>
+⚠ Herzberg, F. (1968). One more time: How do you motivate employees? <i>Harvard Business Review, 46</i>(1), 53-62.<br>
+⚠ Kaplan, R. S., &amp; Norton, D. P. (1992). The balanced scorecard: Measures that drive performance. <i>Harvard Business Review, 70</i>(1), 71-79.<br>
+✔ Congreso de la República del Perú. (2010). <i>Ley n.º 29571: Código de Protección y Defensa del Consumidor</i>. https://leyes.congreso.gob.pe/Documentos/Leyes/29571.pdf<br>
+✔ Presidencia del Consejo de Ministros. (2011). <i>Decreto Supremo n.º 011-2011-PCM: Reglamento del Libro de Reclamaciones</i>. https://www.inei.gob.pe/media/libro_reclamaciones/DS011_2011_PCM.pdf<br>
+✔ Congreso de la República del Perú. (2022). <i>Ley n.º 31435: Ley que modifica la Ley 29571 reduciendo el plazo de atención de reclamos de los consumidores</i>. https://leyes.congreso.gob.pe/Documentos/2021_2026/ADLP/Texto_Consolidado/31435-TXM.pdf<br>
+<b>Oficiales de la empresa</b><br>
+⚠ Starbucks Coffee Company. (s. f.). <i>Our Starbucks mission and values</i>. https://about.starbucks.com/mission/<br>
+⚠ Starbucks Coffee Company. (s. f.). <i>Mission and values</i>. https://careers.starbucks.com/culture/mission-and-values/<br>
+⚠ Starbucks Stories. (2024, 18 de enero). <i>Starbucks expande su presencia en Perú con la primera tienda en Juliaca</i>. https://historias.starbucks.com/press/2024/starbucks-expande-su-presencia-en-peru-con-la-primera-tienda-en-juliaca/<br>
+<b>Prensa y mercado</b><br>
+⚠ Forbes Perú. (2025, 20 de agosto). <i>Starbucks alista la apertura de más tiendas y formatos en Latinoamérica en medio del cada vez más competitivo negocio de cafeterías</i>. https://forbes.pe/negocios/2025-08-20/starbucks-alista-la-apertura-de-mas-tiendas-y-formatos-en-latinoamerica-en-medio-del-cada-vez-mas-competitivo-negocio-de-cafeterias/<br>
+⚠ Forbes Perú. (2025, 24 de abril). <i>El boom de cafeterías de especialidad en Perú no para: así se reajustan y planean seguir creciendo</i>. https://forbes.pe/negocios/2025-04-24/el-boom-de-cafeterias-de-especialidad-en-peru-no-para-asi-se-reajustan-y-planean-seguir-creciendo/<br>
+⚠ La República. (2024, 21 de agosto). <i>Día del café: peruanos consumen en promedio 1,4 kilos de café al año</i>. https://larepublica.pe/economia/2024/08/21/dia-del-cafe-peruanos-consumen-en-promedio-14-kilos-de-cafe-al-ano-1313319</p></details>
+<details class="more"><summary>Lista de verificación antes de entregar</summary><ul class="chk">
+<li><label><input type="checkbox">El problema priorizado es el mismo en diagnóstico, objetivos, acciones e indicadores.</label></li>
 <li><label><input type="checkbox">Cada objetivo tiene acción, responsable, plazo e indicador.</label></li>
 <li><label><input type="checkbox">Organigrama y RACI coinciden.</label></li>
 <li><label><input type="checkbox">Liderazgo, motivación y comunicación permiten ejecutar el cambio.</label></li>
@@ -119,76 +142,48 @@ ul.chk{list-style:none;padding:0}ul.chk li{padding:6px 0;border-bottom:1px dashe
 <li><label><input type="checkbox">Datos reales citados y supuestos identificados.</label></li>
 <li><label><input type="checkbox">Referencias en el texto y en APA 7.</label></li>
 <li><label><input type="checkbox">Las diapositivas se entienden sin copiar párrafos.</label></li>
-<li><label><input type="checkbox">Todos conocen la propuesta completa.</label></li></ul>
-</section></div><script>
+<li><label><input type="checkbox">Todos conocen la propuesta completa.</label></li></ul></details></section></div><script>
 (function(){
 function $(s,r){return (r||document).querySelector(s)}function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
-/* tabs */
-$$('.tabs button').forEach(function(b){b.onclick=function(){$$('.tabs button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');$$('section.sec').forEach(function(s){s.classList.toggle('on',s.id===b.dataset.t)});window.scrollTo&&window.scrollTo(0,0)}});
-var f=$('.tabs button');if(f)f.click();else{var s0=$('section.sec');if(s0)s0.classList.add('on')}
-/* flip */
-$$('.flip').forEach(function(c){c.onclick=function(){c.classList.toggle('on')}});
+var tb=$$('nav.tabs button');
+tb.forEach(function(b){b.onclick=function(){tb.forEach(function(x){x.classList.remove('on')});b.classList.add('on');$$('section.sec').forEach(function(s){s.classList.toggle('on',s.id===b.dataset.t)});var n=$('nav.tabs');if(n&&n.scrollIntoView)window.scrollTo(0,0)}});
+if(tb.length)tb[0].click();else{var s0=$('section.sec');if(s0)s0.classList.add('on')}
+/* PESTEL */
+var PE={Político:'Estabilidad y políticas para el comercio y el consumo. Afecta la confianza de los clientes y los planes de crecimiento.',Económico:'Inflación y poder de compra. Los clientes se vuelven más sensibles al precio, sobre todo fuera de Lima.',Social:'Se valora lo local y la cercanía. Las cafeterías locales compiten con identidad propia.',Tecnológico:'Pedidos y pagos digitales. Es una oportunidad para medir tiempos y reclamos con datos.',Ecológico:'Los clientes esperan sostenibilidad: café de origen, menos plástico descartable.',Legal:'Normas laborales (turnos y jornada) y protección al consumidor (libro de reclamaciones).'};
+var pp=$('#pestel');if(pp){Object.keys(PE).forEach(function(k,i){var b=document.createElement('button');b.className='pill';b.textContent=k;b.onclick=function(){$$('#pestel .pill').forEach(function(x){x.classList.remove('on')});b.classList.add('on');$('#pestelTxt').innerHTML='<b>'+k+'.</b> '+PE[k]};pp.appendChild(b);if(i===0)b.click()})}
 /* org */
-var ORG={ger:['Gerente de tienda','Línea: máxima autoridad en la tienda. Aprueba SOP, presupuesto y horarios; responde por los 4 objetivos. Preside la revisión semanal del tablero. Tramo de control: 4 (coordinador + 3 supervisores) más apoyo funcional de RR.HH.'],
-coo:['Coordinador de operaciones','Línea/staff: diseña y audita los procedimientos (SOP), administra el tablero de indicadores y consolida reclamos. Autoridad técnica sobre el estándar; no sobre horarios. Tramo: 0 directos (apoyo a 3 supervisores).'],
-sup:['Supervisores de turno (3)','Línea: conducen el briefing, asignan posiciones en hora pico y corrigen errores en el momento. Autoridad sobre su turno. Tramo de control: 6 a 8 baristas/cajeros por turno (supuesto).'],
-bar:['Baristas','Preparan bebidas según SOP, rotan estaciones certificadas y reportan errores o cuellos de botella. Participan en la mejora vía briefing.'],
-caj:['Cajeros / atención','Toman el pedido, verifican datos y comunican tiempos al cliente. Registran reclamos en el formato único.'],
-rrhh:['RR.HH. regional (apoyo)','Staff: asesora en capacitación, clima, rotación y reconocimiento. Sin autoridad de línea sobre la tienda (línea punteada). Coordinación: reunión mensual.']};
-$$('.node').forEach(function(n){n.onclick=function(){$$('.node').forEach(function(x){x.classList.remove('on')});n.classList.add('on');var d=ORG[n.dataset.k];$('#orgInfo').innerHTML='<h3 style="margin-top:0">'+d[0]+'</h3><p>'+d[1]+'</p>'}});
-/* raci hover */
-$$('#raci th[data-c]').forEach(function(th){th.style.cursor='pointer';th.onclick=function(){var i=th.cellIndex;var on=th.dataset.on!=='1';$$('#raci tr').forEach(function(r){var c=r.cells[i];if(c)c.classList.toggle('col-hi',on)});th.dataset.on=on?'1':'0'}});
-/* KPI simulator */
+var ORG={ger:['Gerente de tienda','Es la máxima autoridad de la tienda. Aprueba los procedimientos y el presupuesto, y responde por los resultados. Coordina directamente con 4 personas.'],coo:['Coordinador de operaciones','Cuida que todos trabajen con el mismo método y lleva el tablero de indicadores. Apoya a los supervisores, no manda sobre sus horarios.'],sup:['Supervisores de turno (3)','Dirigen su turno: dan el briefing, reparten posiciones en la hora pico y corrigen errores en el momento. Cada uno guía a 6 u 8 personas (supuesto).'],bar:['Baristas','Preparan las bebidas con el procedimiento estándar, rotan por estaciones y avisan cuando algo falla.'],caj:['Cajeros / atención','Toman el pedido, confirman los datos y registran los reclamos en un solo formato.'],rrhh:['RR.HH. regional (apoyo)','Asesora en capacitación, clima y rotación. No manda sobre la tienda: apoya desde fuera (línea punteada).']};
+$$('.node').forEach(function(n){n.onclick=function(){$$('.node').forEach(function(x){x.classList.remove('on')});n.classList.add('on');var d=ORG[n.dataset.k];$('#orgInfo').innerHTML='<div class="panel"><h3 style="margin-top:0">'+d[0]+'</h3>'+d[1]+'</div>'};});
+$$('#raci th[data-c]').forEach(function(th){th.style.cursor='pointer';th.onclick=function(){var i=th.cellIndex,on=th.dataset.on!=='1';$$('#raci tr').forEach(function(r){if(r.cells[i])r.cells[i].classList.toggle('col-hi',on)});th.dataset.on=on?'1':'0'}});
+/* KPI */
 var K=[
-{n:'Tiempo medio de espera en hora pico',u:'min',fo:'Σ(hora de entrega − hora de pedido) ÷ n.º de pedidos en hora pico',b:9,m:5,low:1,fr:'Diaria',fu:'Marcas de tiempo del POS / pantalla de barra',r:'Supervisor de turno',c:'Reasignar posiciones (apoyo a barra), revisar SOP de la estación saturada.'},
-{n:'Tasa de errores en pedidos',u:'%',fo:'Pedidos con error ÷ pedidos totales × 100',b:4,m:1.5,low:1,fr:'Semanal',fu:'Registro de remakes y reclamos',r:'Supervisor de turno',c:'Reentrenar en la estación con más errores; verificar rotulado de vasos.'},
-{n:'Cumplimiento de SOP entre turnos',u:'%',fo:'Ítems conformes ÷ ítems auditados × 100',b:65,m:90,low:0,fr:'Semanal',fu:'Checklist de auditoría cruzada',r:'Coordinador de operaciones',c:'Coaching 1 a 1 y reforzar capacitación del turno con menor puntaje.'},
-{n:'Rotación mensual del personal',u:'%',fo:'Salidas del mes ÷ plantilla promedio × 100',b:6,m:3,low:1,fr:'Mensual',fu:'Registros de RR.HH.',r:'Gerente de tienda',c:'Entrevistas de permanencia; ajustar horarios y carga por turno.'},
-{n:'Índice de clima laboral',u:'%',fo:'Respuestas favorables ÷ respuestas totales × 100 (encuesta breve)',b:62,m:80,low:0,fr:'Mensual',fu:'Encuesta pulso (5 preguntas)',r:'Gerente de tienda',c:'Reunión de escucha con el equipo y plan de acción en 15 días.'},
-{n:'Satisfacción del cliente (CSAT)',u:'/5',fo:'Suma de calificaciones ÷ n.º de encuestas (QR en ticket)',b:4.0,m:4.5,low:0,fr:'Semanal',fu:'Encuesta QR / app',r:'Gerente de tienda',c:'Analizar comentarios negativos y corregir la causa en el briefing.'},
-{n:'Reclamos resueltos en 48 h',u:'%',fo:'Reclamos cerrados ≤48 h ÷ reclamos totales × 100',b:50,m:90,low:0,fr:'Semanal',fu:'Libro/registro de reclamaciones',r:'Coordinador de operaciones',c:'Escalar al gerente los casos con más de 24 h; revisar el flujo de atención.'}];
+['Tiempo de espera en hora pico','min','Σ(hora de entrega − hora de pedido) ÷ n.º de pedidos',9,5,1,'Diaria','Marcas de tiempo del sistema de caja','Supervisor de turno','Reasignar posiciones y revisar el procedimiento de la estación saturada.'],
+['Errores en pedidos','%','Pedidos con error ÷ pedidos totales × 100',4,1.5,1,'Semanal','Registro de bebidas rehechas y reclamos','Supervisor de turno','Reentrenar en la estación con más errores y revisar el rotulado.'],
+['Cumplimiento del procedimiento','%','Ítems conformes ÷ ítems auditados × 100',65,90,0,'Semanal','Lista de chequeo de la auditoría cruzada','Coordinador de operaciones','Coaching 1 a 1 y reforzar la capacitación del turno más bajo.'],
+['Rotación del personal (mensual)','%','Salidas del mes ÷ plantilla promedio × 100',6,3,1,'Mensual','Registros de RR.HH.','Gerente de tienda','Entrevistas de permanencia y ajuste de horarios y carga.'],
+['Clima laboral','%','Respuestas favorables ÷ respuestas totales × 100',62,80,0,'Mensual','Encuesta breve de 5 preguntas','Gerente de tienda','Reunión de escucha y plan de acción en 15 días.'],
+['Satisfacción del cliente','/5','Suma de calificaciones ÷ n.º de encuestas',4.0,4.5,0,'Semanal','Encuesta con código QR en el ticket','Gerente de tienda','Analizar comentarios negativos y corregir la causa en el briefing.'],
+['Reclamos resueltos en 48 h','%','Reclamos cerrados en ≤48 h ÷ reclamos totales × 100',50,90,0,'Semanal','Registro del libro de reclamaciones','Coordinador de operaciones','Escalar al gerente los casos de más de 24 h y revisar el flujo.']];
 var kb=$('#kpis');
-if(kb){K.forEach(function(k,i){var d=document.createElement('div');d.className='kpi';
-d.innerHTML='<div><h4>'+(i+1)+'. '+k.n+'</h4><small>Base (supuesto): '+k.b+k.u+' · Meta: '+(k.low?'≤ ':'≥ ')+k.m+k.u+' · '+k.fr+'</small><br><small><b>Fórmula:</b> '+k.fo+'</small><br><small><b>Fuente:</b> '+k.fu+' · <b>Resp.:</b> '+k.r+'</small></div><div><label class="note">Valor actual</label><input type="number" step="0.1" value="'+k.b+'"><div class="bar"><i></i></div></div><div class="out"></div>';
+if(kb){K.forEach(function(k){var d=document.createElement('div');d.className='kp';
+d.innerHTML='<div><h4>'+k[0]+'</h4><div class="goal">Hoy (supuesto): '+k[3]+k[1]+' &nbsp;→&nbsp; Meta: '+(k[5]?'máx. ':'mín. ')+k[4]+k[1]+'</div><details><summary>Cómo se mide</summary><b>Fórmula:</b> '+k[2]+'<br><b>Frecuencia:</b> '+k[6]+' · <b>Fuente:</b> '+k[7]+'<br><b>Responsable:</b> '+k[8]+'</details></div><div><label>Valor actual (prueba cambiarlo)</label><input type="number" step="0.1" value="'+k[3]+'"><div class="bar"><i></i></div></div><div class="out"></div>';
 kb.appendChild(d);var inp=d.querySelector('input');
-function up(){var v=parseFloat(inp.value);if(isNaN(v))return;var p=(v-k.b)/(k.m-k.b);p=Math.max(0,Math.min(1,p));var cls=p>=1?'s-ok':p>=.5?'s-am':'s-rd';var lbl=p>=1?'Meta cumplida':p>=.5?'En camino (≥50% del avance)':'ALERTA: desviación';
-d.querySelector('.bar i').style.width=(p*100)+'%';d.querySelector('.out').innerHTML='<span class="sem '+cls+'"></span><b>'+lbl+'</b>'+(p<1?'<br><small><b>Acción correctiva:</b> '+k.c+'</small>':'<br><small>Mantener y documentar la práctica.</small>')}
+function up(){var v=parseFloat(inp.value);if(isNaN(v))return;var p=(v-k[3])/(k[4]-k[3]);p=Math.max(0,Math.min(1,p));var c=p>=1?'s-ok':p>=.5?'s-am':'s-rd';var l=p>=1?'Meta cumplida':p>=.5?'Vamos bien':'Alerta';
+d.querySelector('.bar i').style.width=(p*100)+'%';d.querySelector('.out').innerHTML='<span class="sem '+c+'"></span><b>'+l+'</b>'+(p<1?'<div class="note" style="margin-top:6px"><b>Si pasa esto:</b> '+k[9]+'</div>':'<div class="note" style="margin-top:6px">Mantener y compartir lo que funcionó.</div>')}
 inp.oninput=up;up()})}
-/* plan */
-var P=[
-['A1','O2','Organización','Mapear y estandarizar 5 procesos críticos (SOP visuales)','Coordinador de operaciones','Tiempo del coordinador, impresión de guías',  'Sem. 1-6','Cumplimiento de SOP',2000,1,'Mismo estándar en los 3 turnos'],
-['A2','O1','Organización','Rediseñar posiciones en hora pico (barra, caja, bebidas frías, entrega)','Supervisores de turno','Reordenar layout, ajuste de horarios',  'Sem. 3-6','Tiempo de espera',1000,1,'Menos cuellos de botella'],
-['A3','O2','Dirección','Capacitación cruzada y certificación por estación','Gerente + RR.HH. regional','Horas de capacitación, instructor interno','Mes 2-4','Errores en pedidos',6000,1,'Equipos polivalentes'],
-['A4','O3','Dirección','Briefing de 10 min por turno y canal de comunicación interna','Supervisores de turno','10 min por turno, pizarra/grupo de mensajería','Sem. 2 en adelante','Clima laboral',500,1,'Comunicación proactiva, no reactiva'],
-['A5','O3','Dirección','Reconocimiento y ruta de crecimiento del barista (mentoría)','Gerente + RR.HH. regional','Incentivos no monetarios, mentoría','Mes 3-6','Rotación mensual',4000,0,'Menor rotación'],
-['A6','O4','Control','Tablero semanal de 7 indicadores y reunión de revisión','Coordinador de operaciones','Hoja de cálculo, 30 min semanales','Sem. 2 en adelante','Cumplimiento del tablero (reuniones realizadas)',800,1,'Decisiones con datos'],
-['A7','O4','Control','Protocolo de reclamos con cierre en 48 h y análisis de causas','Coordinador de operaciones','Formato único, encuesta QR','Sem. 4 en adelante','Reclamos resueltos en 48 h',300,1,'Cliente escuchado, causas corregidas'],
-['A8','O2','Control','Auditoría cruzada de turnos con checklist','Coordinador de operaciones','Checklist, 1 auditoría semanal','Mes 2 en adelante','Cumplimiento de SOP',200,1,'Detección temprana de desvíos'],
-['A9','O4','Planeación','Guía de escalamiento: documentar lecciones para otras tiendas','Gerente + gerencia regional','Informe de resultados y plantillas','Mes 5-6','Tiendas con SOP replicable',1500,0,'Base para crecer fuera de Lima']];
-var pb=$('#planBody');
-if(pb){var cur='Todas',cut=false;
-function draw(){pb.innerHTML='';var tot=0,keep=0;P.forEach(function(a){tot+=a[8];if(a[9])keep+=a[8];if(cur!=='Todas'&&a[2]!==cur)return;var tr=document.createElement('tr');if(cut&&!a[9])tr.className='off';
-tr.innerHTML='<td><b>'+a[0]+'</b></td><td>'+a[1]+'</td><td>'+a[2]+'</td><td>'+a[3]+'</td><td>'+a[4]+'</td><td>'+a[5]+'</td><td>S/ '+a[8].toLocaleString('es-PE')+'</td><td>'+a[6]+'</td><td>'+a[7]+'</td><td>'+a[10]+'</td>';pb.appendChild(tr)});
-$('#planTot').innerHTML=cut?'Presupuesto recortado 30%: se conservan A1, A2, A3, A4, A6, A7 y A8 = <b>S/ '+keep.toLocaleString('es-PE')+'</b> (de S/ '+tot.toLocaleString('es-PE')+'). Se posponen A5 y A9 (tachadas).':'Presupuesto total (supuesto): <b>S/ '+tot.toLocaleString('es-PE')+'</b>'}
-$$('#planChips .chip').forEach(function(c){c.onclick=function(){$$('#planChips .chip').forEach(function(x){x.classList.remove('on')});c.classList.add('on');cur=c.dataset.f;draw()}});
-$('#cutBtn').onclick=function(){cut=!cut;this.textContent=cut?'Restaurar presupuesto':'Simular recorte de presupuesto (-30%)';draw()};draw()}
-/* what-if objective */
-var W={O1:['Organización: A2 redefine posiciones y flujo en hora pico.','Dirección: A4 briefing que asigna roles antes del pico.','Control: indicadores 1 (espera) y 2 (errores).'],
-O2:['Organización: A1 SOP únicos; coordinador como dueño del estándar.','Dirección: A3 capacitación cruzada y certificación.','Control: indicador 3 (SOP) y A8 auditoría cruzada.'],
-O3:['Organización: ruta de crecimiento y roles de mentor.','Dirección: A4 comunicación y A5 reconocimiento; estilo situacional.','Control: indicadores 4 (rotación) y 5 (clima).'],
-O4:['Organización: el coordinador pasa a analizar datos y reclamos.','Dirección: cultura de decidir con datos en el briefing.','Control: A6 tablero, indicadores 6 (CSAT) y 7 (reclamos 48 h).']};
-var ws=$('#whatif');if(ws){function wr(){$('#whatOut').innerHTML='<ul>'+W[ws.value].map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'}ws.onchange=wr;wr()}
-/* QA */
-$$('.qa').forEach(function(q){q.onclick=function(){q.classList.toggle('on')}});
-/* checklist */
+/* plan cut */
+var cb=$('#cutBtn');
+if(cb){var cut=false;function calc(){var t=0,k=0;$$('.grp li').forEach(function(li){var c=+li.dataset.c;t+=c;var off=cut&&li.dataset.k==='0';li.classList.toggle('off',off);if(!off)k+=c});$('#planTot').innerHTML=cut?'Con 30 % menos presupuesto conservamos lo esencial: <b>S/ '+k.toLocaleString('es-PE')+'</b> de S/ '+t.toLocaleString('es-PE')+'. Posponemos lo tachado.':'Presupuesto total estimado (supuesto): <b>S/ '+t.toLocaleString('es-PE')+'</b>'}
+cb.onclick=function(){cut=!cut;cb.textContent=cut?'Volver al presupuesto completo':'¿Y si el presupuesto baja 30 %?';calc()};calc()}
+var W={O1:['Estructura: se rediseñan las posiciones en la hora pico.','Dirección: el briefing reparte roles antes del pico.','Control: se miden la espera y los errores.'],O2:['Estructura: procedimientos únicos; el coordinador es su dueño.','Dirección: capacitación cruzada y certificación.','Control: auditoría semanal y cumplimiento del procedimiento.'],O3:['Estructura: ruta de crecimiento y mentores.','Dirección: comunicación y reconocimiento al equipo.','Control: rotación y clima laboral.'],O4:['Estructura: el coordinador analiza datos y reclamos.','Dirección: decidir con datos en el briefing.','Control: tablero semanal, satisfacción y reclamos.']};
+var ws=$('#whatif');if(ws){function wr(){$('#whatOut').innerHTML='<ul style="margin:0;padding-left:20px">'+W[ws.value].map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'}ws.onchange=wr;wr()}
 var store={};try{store=JSON.parse(localStorage.getItem('sbx_chk')||'{}')}catch(e){}
 $$('ul.chk input').forEach(function(c,i){c.checked=!!store[i];c.onchange=function(){store[i]=c.checked;try{localStorage.setItem('sbx_chk',JSON.stringify(store))}catch(e){}}});
-/* timer */
-var SEG=[['Portada, empresa y reto',90],['Diagnóstico',90],['Planeación',90],['Organización',90],['Dirección',90],['Control',90],['Plan integral y riesgos',90],['Conclusiones',90]];
+var SEG=['Empresa y reto','Diagnóstico','Planeación','Organización','Dirección','Control','Plan integral y riesgos','Conclusiones'];
 var sg=$('#seg');
-if(sg){var t=0,run=null,total=720;SEG.forEach(function(s,i){var d=document.createElement('div');d.innerHTML='<b>'+(i+1)+'. '+s[0]+'</b><br>1:30<input placeholder="Integrante...">';sg.appendChild(d)});
+if(sg){var t=0,run=null,total=720;SEG.forEach(function(s,i){var d=document.createElement('div');d.innerHTML='<b>'+(i+1)+'. '+s+'</b> · 1:30<input placeholder="Quién expone...">';sg.appendChild(d)});
 function fmt(x){var m=Math.floor(x/60),s=x%60;return (m<10?'0':'')+m+':'+(s<10?'0':'')+s}
-function upd(){$('#clock').textContent=fmt(Math.max(0,total-t));$('#clock').style.color=t>total?'#c0392b':'';var idx=Math.min(7,Math.floor(t/90));$$('#seg>div').forEach(function(d,i){d.className=i===idx&&t<total?'on':i<idx?'done':''})}
+function upd(){$('#clock').textContent=fmt(Math.max(0,total-t));$('#clock').style.color=t>total?'#c4574a':'';var idx=Math.min(7,Math.floor(t/90));$$('#seg>div').forEach(function(d,i){d.className=i===idx&&t<total?'on':i<idx?'done':''})}
 $('#tStart').onclick=function(){if(run)return;run=setInterval(function(){t++;upd()},1000)};
 $('#tPause').onclick=function(){clearInterval(run);run=null};
 $('#tReset').onclick=function(){clearInterval(run);run=null;t=0;upd()};upd()}
